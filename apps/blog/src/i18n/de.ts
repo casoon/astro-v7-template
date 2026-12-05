@@ -15,7 +15,8 @@ export default {
   'post.readTime': 'Min. Lesezeit',
 
   // Breadcrumbs
-  'breadcrumb.home': 'Start',
+  'breadcrumb.label': 'Brotkrumen-Navigation',
+  'breadcrumb.home': 'Startseite',
   'breadcrumb.blog': 'Blog',
 
   // 404

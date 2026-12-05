@@ -10,6 +10,12 @@
 - **Sitemap:** Both apps write sitemaps without `<priority>` and `<changefreq>` (`includeDeprecatedTags: false`), which Google ignores; `lastmod` comes from each page's own modified date.
 - **Docs:** README explains the monorepo, how to keep the template up to date and its setup for coding agents; the retired product website link is gone.
 
+### Fixed
+
+- **Accessibility:** Blog posts show a breadcrumb, the logo marks the home page with `aria-current`, focusable code blocks are named regions, and the starter's external links open in the same tab.
+- **SEO:** Pages announce an `x-default` alternate next to their language versions.
+- **Starter:** English demo copy uses fewer em-dashes.
+
 ### Security
 
 - **Dependencies:** Scoped override lifts `ws` to 8.23 (memory exhaustion via automatic pong responses, GHSA-37g9-w4hg-h9qr); it only runs in the Cloudflare dev server.

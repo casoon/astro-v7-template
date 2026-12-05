@@ -13,6 +13,7 @@ export default {
   'post.readTime': 'min read',
 
   // Breadcrumbs
+  'breadcrumb.label': 'Breadcrumb',
   'breadcrumb.home': 'Home',
   'breadcrumb.blog': 'Blog',
 

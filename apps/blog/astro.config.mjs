@@ -27,14 +27,20 @@ import {
 
 // Astro v7: remark-gfm and rehype-slug removed — Sätteri provides both natively.
 
-/** Shiki transformer: reads title="..." from fence meta and sets data-title on <pre> */
+/**
+ * Shiki transformer: reads title="..." from fence meta and sets data-title on <pre>.
+ * Shiki makes <pre> focusable (tabindex="0") so it can scroll by keyboard; role and name
+ * make that tab stop a named region instead of an unlabelled one.
+ */
 const codeBlockTitleTransformer = {
   name: 'code-block-title',
   pre(node) {
     const meta = this.options?.meta?.__raw ?? '';
-    if (!meta) return;
     const m = meta.match(/title="([^"]+)"|title='([^']+)'/);
-    if (m) node.properties['data-title'] = m[1] ?? m[2];
+    const title = m ? (m[1] ?? m[2]) : undefined;
+    if (title) node.properties['data-title'] = title;
+    node.properties.role = 'region';
+    node.properties['aria-label'] = title ?? `Code (${this.options.lang})`;
   },
 };
 

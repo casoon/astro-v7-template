@@ -51,6 +51,13 @@ const readingTime = post.data.readTime ?? reading.readingTimeMinutes;
   <div class="mx-auto max-w-5xl px-6 py-12">
     <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_220px] lg:gap-16 lg:items-start">
       <article class="min-w-0">
+        <nav aria-label={tr('breadcrumb.label')} class="mb-6 text-sm text-text-secondary">
+          <ol class="flex flex-wrap gap-2 list-none p-0" role="list">
+            <li><a href={localePath('/', locale)}>{tr('breadcrumb.home')}</a></li>
+            <li aria-hidden="true">/</li>
+            <li><span aria-current="page">{title}</span></li>
+          </ol>
+        </nav>
         <header class="mb-12">
           <time datetime={post.data.date.toISOString()} class="mb-2 block text-sm text-text-secondary">
             {post.data.date.toLocaleDateString(dateLocale, { year: 'numeric', month: 'long', day: 'numeric' })}

@@ -6,7 +6,7 @@ import {
   WebSiteSchema,
 } from '@casoon/astro-structured-data/components';
 import { siteProfile } from '../config/site';
-import { locales, switchLocalePath } from '../utils/i18n';
+import { defaultLocale, locales, switchLocalePath } from '../utils/i18n';
 
 export interface Props {
   title: string;
@@ -48,9 +48,12 @@ const websiteId = new URL('/#website', Astro.site).href;
 const language = lang === 'de' ? 'de-DE' : 'en-US';
 const alternates = robots?.includes('noindex')
   ? undefined
-  : locales.map((locale) => ({
+  : [...locales, 'x-default' as const].map((locale) => ({
       hreflang: locale,
-      href: new URL(switchLocalePath(Astro.url.pathname, locale), Astro.site).href,
+      href: new URL(
+        switchLocalePath(Astro.url.pathname, locale === 'x-default' ? defaultLocale : locale),
+        Astro.site
+      ).href,
     }));
 ---
 
