@@ -104,8 +104,8 @@
   "devDependencies": {
     "@axe-core/playwright": "catalog:",
     "@biomejs/biome": "catalog:",
-    "@casoon/nosecrets": "^0.3.9",
-    "@playwright/test": "^1.64.1",
+    "@casoon/nosecrets": "^0.5.2",
+    "@playwright/test": "^1.65.2",
     "fallow": "catalog:",
     "husky": "catalog:",
     "lint-staged": "catalog:",

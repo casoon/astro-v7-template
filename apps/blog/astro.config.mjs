@@ -68,17 +68,8 @@ export default defineConfig({
         i18n: sitemapI18n,
         // Posts come from sources exactly once, with their real frontmatter dates.
         exclude: [/\/blog(?:\/|$)/],
-        // Matches priority/changefreq rules against the locale-stripped path, so
-        // /de/blog/x/ gets the same 0.7 as /blog/x/ instead of falling back to depth-based default.
-        localeAgnosticRules: true,
-        priority: [
-          { pattern: '/$', priority: 1.0 },
-          { pattern: '/blog/', priority: 0.7 },
-        ],
-        changefreq: [
-          { pattern: '/$', changefreq: 'weekly' },
-          { pattern: '/blog/', changefreq: 'monthly' },
-        ],
+        // Google ignores <priority> and <changefreq>; keep the sitemap to loc, lastmod, hreflang.
+        includeDeprecatedTags: false,
         // gray-matter reads MDX frontmatter directly — getCollection() unavailable in build hooks
         sources: [getBlogSitemapEntries],
         audit: {

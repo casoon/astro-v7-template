@@ -4,7 +4,15 @@
 
 ### Changed
 
+- **Build audit:** `@casoon/astro-post-audit` 0.11.1 — robots.txt checks follow the operators' current crawler documentation, structured data flags relative URLs and dangling `@id` references; both apps build with 0 errors.
+- **Dependencies:** Updated workspace packages (Astro 7.4.14, Svelte 5.60, Wrangler 4.171, Biome 2.6.10 with migrated config, Playwright 1.65); TypeScript stays on 6 and Node types on 24.
+- **Dependencies:** `@casoon/astro-site-files` 0.9.1, `@casoon/astro-structured-data` 2.10.0, `@casoon/astro-webvitals` 0.6.0 and `@casoon/nosecrets` 0.5.2.
+- **Sitemap:** Both apps write sitemaps without `<priority>` and `<changefreq>` (`includeDeprecatedTags: false`), which Google ignores; `lastmod` comes from each page's own modified date.
 - **Docs:** README explains the monorepo, how to keep the template up to date and its setup for coding agents; the retired product website link is gone.
+
+### Security
+
+- **Dependencies:** Scoped override lifts `ws` to 8.23 (memory exhaustion via automatic pong responses, GHSA-37g9-w4hg-h9qr); it only runs in the Cloudflare dev server.
 
 ## [1.4.0] - 2026-11-11
 

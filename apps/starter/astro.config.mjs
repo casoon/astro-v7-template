@@ -48,6 +48,8 @@ export default defineConfig({
         exclude: ['/web-vitals/'],
         sources: [() => onDemandRoutes.map((loc) => ({ loc }))],
         i18n: sitemapI18n,
+        // Google ignores <priority> and <changefreq>; keep the sitemap to loc, lastmod, hreflang.
+        includeDeprecatedTags: false,
         audit: {
           warnOnEmpty: true,
           errorOnDuplicates: true,
