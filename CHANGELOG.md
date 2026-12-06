@@ -4,7 +4,7 @@
 
 ### Changed
 
-- **Build audit:** `@casoon/astro-post-audit` 0.11.1 — robots.txt checks follow the operators' current crawler documentation, structured data flags relative URLs and dangling `@id` references; both apps build with 0 errors.
+- **Build audit:** `@casoon/astro-post-audit` 0.12.1 — HTML validation, redirect, View Transitions and error-page checks run by default, and the CSP false positive for hash sources is gone; both apps build without findings. The synchronous `theme-init.js` and the starter's deliberately unwired 404 page are exempted in the audit config.
 - **Dependencies:** Updated workspace packages (Astro 7.4.14, Svelte 5.60, Wrangler 4.171, Biome 2.6.10 with migrated config, Playwright 1.65); TypeScript stays on 6 and Node types on 24.
 - **Dependencies:** `@casoon/astro-site-files` 0.9.1, `@casoon/astro-structured-data` 2.10.0, `@casoon/astro-webvitals` 0.6.0 and `@casoon/nosecrets` 0.5.2.
 - **Sitemap:** Both apps write sitemaps without `<priority>` and `<changefreq>` (`includeDeprecatedTags: false`), which Google ignores; `lastmod` comes from each page's own modified date.
@@ -13,6 +13,7 @@
 ### Fixed
 
 - **Accessibility:** Blog posts show a breadcrumb, the logo marks the home page with `aria-current`, focusable code blocks are named regions, and the starter's external links open in the same tab.
+- **404 pages:** No second skip link and no `<main>` nested in the layout's; the text says why a link may be dead.
 - **SEO:** Pages announce an `x-default` alternate next to their language versions.
 - **Starter:** English demo copy uses fewer em-dashes.
 

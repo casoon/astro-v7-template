@@ -21,7 +21,8 @@ export default {
 
   // 404
   '404.title': '404 - Seite nicht gefunden',
-  '404.text': 'Diese Seite existiert nicht.',
+  '404.text':
+    'Diese Seite existiert nicht. Vielleicht ist der Link veraltet oder die Adresse enthält einen Tippfehler. Von der Startseite aus geht es weiter.',
   '404.back': 'Zurück zur Startseite',
 
   // Footer

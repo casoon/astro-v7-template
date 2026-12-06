@@ -28,8 +28,8 @@ catalogs:
       specifier: ^2.6.10
       version: 2.6.10
     '@casoon/astro-post-audit':
-      specifier: ^0.11.1
-      version: 0.11.1
+      specifier: ^0.12.0
+      version: 0.12.1
     '@casoon/astro-site-files':
       specifier: ^0.9.1
       version: 0.9.1
@@ -221,7 +221,7 @@ importers:
         version: 0.9.12(@emnapi/runtime@1.11.3)(prettier@3.9.10)(typescript@6.0.3)
       '@casoon/astro-post-audit':
         specifier: 'catalog:'
-        version: 0.11.1(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        version: 0.12.1(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -282,7 +282,7 @@ importers:
         version: 0.9.12(@emnapi/runtime@1.11.3)(prettier@3.9.10)(typescript@6.0.3)
       '@casoon/astro-post-audit':
         specifier: 'catalog:'
-        version: 0.11.1(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        version: 0.12.1(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -647,8 +647,8 @@ packages:
     resolution: {integrity: sha512-CuNiSqg7+e1cO/GjffyMOm5Tt2jUF9CWHHnvQ/UkqvtkGfHdgwEC0wpmq7fkN3gxwpRnrAN0WzO3vREKmNolMQ==}
     engines: {node: '>=18'}
 
-  '@casoon/astro-post-audit@0.11.1':
-    resolution: {integrity: sha512-6ZUIZCI0zDdv7iF7C9ePL6Gm2ALNrpBOK98aX19W4pldaZex0fb1rXMpn6ZOGsOR7RCjwsfAxRgHt37WJw91Cg==}
+  '@casoon/astro-post-audit@0.12.1':
+    resolution: {integrity: sha512-OJlhwtkntwqrPPtDN78u183+5lLUn+Li1qvtGuFFMRq2Uc1v9jnbaakv0kccsliAv/ibAvPQ+xf7WAA1EP+s8g==}
     engines: {node: '>=18'}
     cpu: [x64, arm64]
     os: [darwin, linux, win32]
@@ -3462,7 +3462,7 @@ snapshots:
     dependencies:
       fontkitten: 1.0.3
 
-  '@casoon/astro-post-audit@0.11.1(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
+  '@casoon/astro-post-audit@0.12.1(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
     dependencies:
       astro: 7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
 

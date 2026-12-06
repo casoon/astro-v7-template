@@ -32,7 +32,7 @@ catalog:
   "@astrojs/rss": ^4.0.20
   "@astrojs/svelte": ^9.1.6
   "@axe-core/playwright": ^4.14.1
-  "@casoon/astro-post-audit": ^0.11.1
+  "@casoon/astro-post-audit": ^0.12.0
   "@casoon/astro-structured-data": ^2.10.0
   "@casoon/astro-site-files": ^0.9.1
   "@casoon/astro-speed-measure": ^0.4.1

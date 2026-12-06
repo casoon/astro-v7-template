@@ -19,7 +19,8 @@ export default {
 
   // 404
   '404.title': '404 - Page Not Found',
-  '404.text': 'This page does not exist.',
+  '404.text':
+    'This page does not exist. The link may be outdated, or the address may contain a typo. Start again from the home page.',
   '404.back': 'Back to home',
 
   // Footer

@@ -108,7 +108,13 @@ export default defineConfig({
       warnOnMissingRecommended: false,
     }),
     speedMeasure(),
-    postAudit(postAuditOptions(['404.html', 'web-vitals/index.html'], onDemandRoutes)),
+    postAudit(
+      postAuditOptions(['404.html', 'web-vitals/index.html'], onDemandRoutes, {
+        // Deliberately unwired: with "404-page", Cloudflare answers navigations to on-demand
+        // routes (contact) with the 404 page without invoking the Worker (see wrangler.toml).
+        'error-pages/404-not-wired': 'off',
+      })
+    ),
   ],
 
   vite: {

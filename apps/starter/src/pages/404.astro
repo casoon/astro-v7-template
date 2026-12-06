@@ -9,14 +9,7 @@ const tr = t(locale);
 
 <StarterLayout title={tr('404.title')} description={tr('404.text')} lang={locale} robots="noindex, nofollow">
 
-  <a
-    href="#main-content"
-    class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-white focus:rounded-lg focus:font-medium"
-  >
-    Skip to content
-  </a>
-
-  <main id="main-content" class="flex min-h-[60vh] items-center justify-center px-6 py-20">
+  <div class="flex min-h-[60vh] items-center justify-center px-6 py-20">
     <div class="max-w-xl text-center">
       <p class="mb-4 text-[8rem] leading-none font-light text-text-secondary/20 select-none" aria-hidden="true">404</p>
       <h1 class="mb-4 text-2xl font-bold md:text-3xl">{tr('404.title')}</h1>
@@ -28,5 +21,5 @@ const tr = t(locale);
         &larr; {tr('404.back')}
       </a>
     </div>
-  </main>
+  </div>
 </StarterLayout>

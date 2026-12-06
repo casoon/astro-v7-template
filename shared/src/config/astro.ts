@@ -148,8 +148,13 @@ export function viteSsrConfig(appIncludes: string[] = []) {
  * Options for `@casoon/astro-post-audit`.
  * @param exclude built HTML files to skip (relative to dist)
  * @param knownRoutes on-demand routes (`prerender = false`) that have no file in dist
+ * @param severity extra per-app rule overrides
  */
-export function postAuditOptions(exclude: string[], knownRoutes: string[] = []) {
+export function postAuditOptions(
+  exclude: string[],
+  knownRoutes: string[] = [],
+  severity: Record<string, 'error' | 'warning' | 'info' | 'off'> = {}
+) {
   return {
     preset: 'standard',
     failOn: 'errors',
@@ -164,7 +169,12 @@ export function postAuditOptions(exclude: string[], knownRoutes: string[] = []) 
       structured_data: { check_json_ld: true },
       html_validation: { enabled: true },
       css_architecture: { enabled: true },
-      severity: { 'html/assertion.roles.unnecessary-list': 'off' },
+      severity: {
+        'html/assertion.roles.unnecessary-list': 'off',
+        // public/theme-init.js must run before first paint (no theme flash), so it stays sync.
+        'render-blocking/sync-head-scripts': 'off',
+        ...severity,
+      },
       content_quality: {
         detect_duplicate_titles: true,
         detect_duplicate_descriptions: true,
