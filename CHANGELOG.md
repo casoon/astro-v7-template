@@ -4,7 +4,7 @@
 
 ### Changed
 
-- **Build audit:** `@casoon/astro-post-audit` 0.12.1 — HTML validation, redirect, View Transitions and error-page checks run by default, and the CSP false positive for hash sources is gone; both apps build without findings. The synchronous `theme-init.js` and the starter's deliberately unwired 404 page are exempted in the audit config.
+- **Build audit:** `@casoon/astro-post-audit` 0.13.0 — HTML validation, redirect, View Transitions, error-page and stylesheet-based checks (contrast, focus, reduced motion) run by default, and the CSP false positive for hash sources is gone; both apps build without findings. The synchronous `theme-init.js`, the starter's deliberately unwired 404 page and two false positives on Tailwind output are exempted in the audit config.
 - **Dependencies:** Updated workspace packages (Astro 7.4.14, Svelte 5.60, Wrangler 4.171, Biome 2.6.10 with migrated config, Playwright 1.65); TypeScript stays on 6 and Node types on 24.
 - **Dependencies:** `@casoon/astro-site-files` 0.9.1, `@casoon/astro-structured-data` 2.10.0, `@casoon/astro-webvitals` 0.6.0 and `@casoon/nosecrets` 0.5.2.
 - **Sitemap:** Both apps write sitemaps without `<priority>` and `<changefreq>` (`includeDeprecatedTags: false`), which Google ignores; `lastmod` comes from each page's own modified date.

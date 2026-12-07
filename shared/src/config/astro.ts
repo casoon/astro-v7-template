@@ -173,6 +173,11 @@ export function postAuditOptions(
         'html/assertion.roles.unnecessary-list': 'off',
         // public/theme-init.js must run before first paint (no theme flash), so it stays sync.
         'render-blocking/sync-head-scripts': 'off',
+        // False positives on Tailwind v4 output, remove once fixed upstream:
+        // theme variables in `:root,:host{}` are not resolved (casoon/astro-post-audit#163),
+        // preflight's `::-webkit-calendar-picker-indicator{line-height:1}` hits every <p> (#164).
+        'contrast/text-undetermined': 'off',
+        'text/line-height-tight': 'off',
         ...severity,
       },
       content_quality: {
