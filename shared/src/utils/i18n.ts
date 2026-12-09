@@ -82,3 +82,13 @@ export const switchLocalePath = defaultI18nUtils.switchLocalePath;
 export function useTranslations<TKey extends string>(dict: Translations<TKey>) {
   return (key: TKey): string => dict[key];
 }
+
+/**
+ * Create the app's `t(locale)` helper from one dictionary per locale.
+ * Usage: `export const t = createTranslator<keyof typeof en>({ en, de });`
+ */
+export function createTranslator<TKey extends string>(
+  translations: Record<Locale, Translations<TKey>>
+) {
+  return (locale: Locale) => useTranslations(translations[locale]);
+}

@@ -1,3 +1,7 @@
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 
@@ -124,4 +128,33 @@ export async function generateOgImage(
   });
 
   return new Uint8Array(resvg.render().asPng());
+}
+
+export interface OgPage {
+  /** Output path relative to the app's `public/og/`, e.g. `de/home.png`. */
+  file: string;
+  title: string;
+  description?: string;
+}
+
+/**
+ * Render OG images into `<app>/public/og/`. Inter 700 is resolved from the app's own
+ * `@fontsource/inter` dependency.
+ * @param appRoot the app directory, e.g. `new URL('..', import.meta.url)` from `scripts/`
+ */
+export async function writeOgImages(appRoot: URL, siteName: string, pages: OgPage[]) {
+  const require = createRequire(new URL('package.json', appRoot));
+  const fontData = readFileSync(
+    require.resolve('@fontsource/inter/files/inter-latin-700-normal.woff')
+  );
+  const outDir = join(fileURLToPath(appRoot), 'public', 'og');
+
+  console.log('Generating OG images...');
+  for (const page of pages) {
+    const outPath = join(outDir, page.file);
+    mkdirSync(dirname(outPath), { recursive: true });
+    writeFileSync(outPath, await generateOgImage({ ...page, siteName }, fontData));
+    console.log(`  ✓ ${page.file}`);
+  }
+  console.log('Done.');
 }

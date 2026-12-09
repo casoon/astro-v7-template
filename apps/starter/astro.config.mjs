@@ -1,12 +1,15 @@
 import {
   baseAstroConfig,
   configEnv,
+  devServer,
   postAuditOptions,
   securityTxt,
-  sitemapI18n,
+  sitemapOptions,
+  structuredDataOptions,
   viteSsrConfig,
 } from '@astro-v7/shared/config/astro';
 import { siteCredits } from '@astro-v7/shared/config/site';
+import propsForThat from '@astro-v7/shared/integrations/props-for-that';
 import { validateEnv } from '@astro-v7/shared/utils/env';
 import cloudflare from '@astrojs/cloudflare';
 import svelte from '@astrojs/svelte';
@@ -17,7 +20,6 @@ import structuredData from '@casoon/astro-structured-data';
 import { webVitalsDashboard } from '@casoon/astro-webvitals/integration';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
-import propsForThat from '../../integrations/props-for-that.mjs';
 import { envSchema } from './src/env.ts';
 
 // Routes with `prerender = false` — no file in dist, so sitemap and link audit need them listed.
@@ -30,31 +32,17 @@ export default defineConfig({
   site: env.PUBLIC_SITE_URL,
   adapter: cloudflare(),
 
-  // Fixed, unique port so projects scaffolded from this template don't all default to 4321 —
-  // sharing a port across projects means the browser serves stale cached assets/cookies from
-  // whichever project last ran on it. Change this to a free port when starting a new project
-  // (check other repos under ~/GitHub for ports already in use).
-  server: {
-    host: true,
-    port: 5014,
-  },
+  server: devServer(5014),
 
   integrations: [
     webVitalsDashboard({ route: '/web-vitals' }),
     svelte(),
-    propsForThat({ enabled: true }),
+    propsForThat(),
     siteFiles({
-      sitemap: {
+      sitemap: sitemapOptions({
         exclude: ['/web-vitals/'],
         sources: [() => onDemandRoutes.map((loc) => ({ loc }))],
-        i18n: sitemapI18n,
-        // Google ignores <priority> and <changefreq>; keep the sitemap to loc, lastmod, hreflang.
-        includeDeprecatedTags: false,
-        audit: {
-          warnOnEmpty: true,
-          errorOnDuplicates: true,
-        },
-      },
+      }),
       robots: { preset: 'seoOnly', disallow: ['/api/', '/web-vitals/'] },
       humans: siteCredits,
       security: securityTxt(env.PUBLIC_SECURITY_CONTACT, env.PUBLIC_SITE_URL),
@@ -100,13 +88,7 @@ export default defineConfig({
         ],
       },
     }),
-    structuredData({
-      generateMeta: true,
-      siteName: env.PUBLIC_SITE_NAME,
-      // Recommended-field warnings ask for business data (address, phone, sameAs, …) that a
-      // template can't provide. JSON-LD validity is still checked by post-audit (check_json_ld).
-      warnOnMissingRecommended: false,
-    }),
+    structuredData(structuredDataOptions(env.PUBLIC_SITE_NAME)),
     speedMeasure(),
     postAudit(
       postAuditOptions(['404.html', 'web-vitals/index.html'], onDemandRoutes, {

@@ -37,7 +37,7 @@ This template succeeds [astro-v6-template](https://github.com/casoon/astro-v6-te
 | `@astrojs/svelte` | v8 | **v9** |
 | `src/fetch.ts` | User-defined file | **Reserved** for advanced routing |
 | Advanced routing | Experimental | Stable (no `experimental.advancedRouting` flag) |
-| Dev server | Standard | Background mode: `astro dev --background` |
+| Dev server | Standard | Background mode: `astro dev --background` (for coding agents and CI) |
 
 #### Breaking changes you need to know
 
@@ -77,7 +77,7 @@ This template uses **pnpm workspaces** with a shared library, making it an ideal
 - **Online shop** storefront
 - **Documentation** site
 
-All projects share the same design tokens, UI components and utilities — ensuring a consistent look and feel while keeping each app independently deployable. Adding a new project is as simple as creating a new folder under `apps/` and importing from `shared/`.
+All projects share the same design tokens, UI components, utilities, Astro config and integrations — ensuring a consistent look and feel while keeping each app independently deployable. A new app is a folder under `apps/` that imports from `@astro-v7/shared` (see [Adding Another App](#adding-another-app)).
 
 ## Features
 
@@ -112,8 +112,7 @@ astro-v7-template/
 ├── apps/
 │   ├── starter/          # Landing page + contact form + i18n
 │   └── blog/             # Blog with MDX + RSS + i18n
-├── shared/               # Design tokens, components, layouts, SEO, utilities, shared Astro config
-├── integrations/         # Custom Astro integrations (e.g. prop-for-that)
+├── shared/               # Design tokens, components, layouts, utilities, shared Astro config + integrations
 ├── e2e/
 │   ├── starter/          # Playwright E2E tests for starter
 │   └── blog/             # Playwright E2E tests for blog
@@ -210,15 +209,15 @@ Blog template featuring:
 
 ## prop-for-that Integration
 
-[`prop-for-that`](https://www.npmjs.com/package/prop-for-that) exposes runtime state (pointer, scroll, viewport, form state, ...) as CSS custom properties, so effects can be driven with plain CSS instead of JavaScript. It's wired up as a template-wide integration (`integrations/props-for-that.mjs`) rather than a shared component, so any project cloned from this template gets it for free.
+[`prop-for-that`](https://www.npmjs.com/package/prop-for-that) exposes runtime state (pointer, scroll, viewport, form state, ...) as CSS custom properties, so effects can be driven with plain CSS instead of JavaScript. It's wired up as a shared integration (`shared/src/integrations/props-for-that.ts`) rather than a component, so every app gets it for free.
 
-- Registered per app in `astro.config.mjs` via `propsForThat({ enabled: true })` — set `enabled: false` to strip the injected script from a clone that doesn't need it.
+- Registered per app in `astro.config.mjs` via `propsForThat()` — pass `{ enabled: false }` to strip the injected script from an app that doesn't need it.
 - The auto-bootstrap is a no-op until an element carries a `data-props-for` attribute, so pages that don't use it pay no runtime cost.
 - See the starter homepage for a live demo, and `shared/src/styles/global.css` for the corresponding `.props-*` utility classes.
 
 ## Web Vitals Monitoring
 
-[`@casoon/astro-webvitals`](https://www.npmjs.com/package/@casoon/astro-webvitals) v0.4.9 measures Core Web Vitals (LCP, CLS, INP) plus FCP/TTFB in the browser and reports them through a sampled, batched endpoint:
+[`@casoon/astro-webvitals`](https://www.npmjs.com/package/@casoon/astro-webvitals) measures Core Web Vitals (LCP, CLS, INP) plus FCP/TTFB in the browser and reports them through a sampled, batched endpoint:
 
 - `apps/starter/src/layouts/StarterLayout.astro` applies `<WebVitals debug={import.meta.env.DEV} endpoint="/api/analytics/vitals/" sampleRate={import.meta.env.DEV ? 1 : 0.1} dashboard />` to every starter page. The overlay appears only in development; every local session and 10% of production sessions report metrics.
 - `apps/starter/src/pages/api/analytics/vitals.ts` validates the batch payload with Zod and returns `204`. It has no Cloudflare runtime import, so it works unchanged with Node, Vercel, Netlify and Cloudflare adapters.
@@ -232,7 +231,7 @@ Blog template featuring:
 
 `@casoon/astro-post-audit` is the static counterpart to Web Vitals: it checks rendered SEO, links and lightweight accessibility rules at build time, while Web Vitals captures what users experience in the browser. The starter's build runs both layers.
 
-Both apps configure `@casoon/astro-post-audit` (v0.9.1) through `postAuditOptions()` in `shared/src/config/astro.ts`: `preset: 'standard'` with `failOn: 'errors'` (only real errors fail the build; advisory/info findings do not), `progress: 'verbose'`, `hints: { sourceFiles: true }` to map findings back to source files, and `contentStyle: true` for heuristic tone/language checks. The `rules` block enables `canonical.self_reference`, `opengraph.require_og_image`, `a11y.require_skip_link`, `structured_data.check_json_ld`, `html_validation.enabled`, `css_architecture.enabled` (per-route CSS payload and outlier detection), duplicate title/description detection under `content_quality`, `links.check_fragments` and `links.known_routes` (on-demand routes such as the starter's contact pages, which have no file in `dist/`), with `severity` overriding `html/assertion.roles.unnecessary-list` to `off` (a false positive for this template's semantic list markup). `rules.filters.exclude` skips `404.html` on both apps, plus `web-vitals/index.html` (starter — noindexed dashboard route) and `blog/index.html` (blog — an empty `Astro.redirect('/')` stub, which post-audit would otherwise flag as a 0-byte file).
+Both apps configure `@casoon/astro-post-audit` through `postAuditOptions()` in `shared/src/config/astro.ts`: `preset: 'standard'` with `failOn: 'errors'` (only real errors fail the build; advisory/info findings do not), `progress: 'verbose'`, `hints: { sourceFiles: true }` to map findings back to source files, and `contentStyle: true` for heuristic tone/language checks. The `rules` block enables `canonical.self_reference`, `opengraph.require_og_image`, `a11y.require_skip_link`, `structured_data.check_json_ld`, `html_validation.enabled`, `css_architecture.enabled` (per-route CSS payload and outlier detection), duplicate title/description detection under `content_quality`, `links.check_fragments` and `links.known_routes` (on-demand routes such as the starter's contact pages, which have no file in `dist/`), with `severity` switching off `html/assertion.roles.unnecessary-list` (a false positive for this template's semantic list markup), `render-blocking/sync-head-scripts` (`theme-init.js` must run before first paint) and two Tailwind v4 false positives (see the comments in `postAuditOptions()`). `rules.filters.exclude` skips `404.html` on both apps, plus `web-vitals/index.html` (starter — noindexed dashboard route) and `blog/index.html` (blog — an empty `Astro.redirect('/')` stub, which post-audit would otherwise flag as a 0-byte file).
 
 `e2e/starter/web-vitals.spec.ts` verifies the analytics contract for an official vital and a supporting metric, then confirms browser transport, the local dashboard route and the sitemap pass returning after every sitemap page. The endpoint contract is tested without requiring a Cloudflare Analytics Engine binding.
 
@@ -246,7 +245,7 @@ Both homepages (`/#metadata-demo`, `/de/#metadata-demo`) show links to generated
 
 | Output | Demonstration |
 | --- | --- |
-| `/sitemap.xml` | Localized URLs, hreflang pairs, priorities and change frequencies; blog entries carry frontmatter `lastmod` dates. Contact routes are included despite SSR. Internal tools and redirects are excluded. Duplicate URLs fail the build. |
+| `/sitemap.xml` | Localized URLs and hreflang pairs (no `<priority>`/`<changefreq>`, which Google ignores); blog entries carry frontmatter `lastmod` dates. Contact routes are included despite SSR. Internal tools and redirects are excluded. Duplicate URLs fail the build. |
 | `/robots.txt` | `seoOnly` allows search engines and blocks known AI crawlers; the starter also excludes `/api/` and `/web-vitals/`. |
 | `/llms.txt` | Site overview, context and absolute links. The blog adds separate English/German article sections from published frontmatter via `llms.sources`; drafts are omitted. |
 | `/humans.txt` | Fictional team credits, acknowledgments and technology stack from `siteCredits` in `shared/src/config/site.ts`. |
@@ -269,10 +268,11 @@ Use `apps/starter` or `apps/blog` as the starting point, depending on whether th
 2. Set the package name to `@astro-v7/<name>` and add scripts for `dev`, `build`, `preview`, `type-check`, `clean` and `deploy`.
 3. Import shared styles from `@astro-v7/shared/styles/global.css` in the app layout.
 4. Copy the app-level `tsconfig.json` path aliases so `@/*` points to local `src/*` and `@astro-v7/shared/*` points to `../../shared/src/*`.
-5. Configure `astro.config.mjs`: spread `baseAstroConfig` and use `viteSsrConfig()` / `postAuditOptions()` from `@astro-v7/shared/config/astro`, then add the core integrations: Tailwind, Svelte, `@casoon/astro-site-files`, `@casoon/astro-structured-data`, `@casoon/astro-post-audit` and `@casoon/astro-speed-measure`.
-6. Choose a unique dev port if the app should run alongside the existing apps.
-7. Add root scripts such as `dev:<name>`, `build:<name>` and `preview:<name>` from the workspace root.
-8. Add an optional Playwright project in `playwright.config.ts` plus tests under `e2e/<name>/`.
+5. Configure `astro.config.mjs`: spread `baseAstroConfig` and take the option helpers from `@astro-v7/shared/config/astro` (`devServer()`, `sitemapOptions()`, `structuredDataOptions()`, `securityTxt()`, `postAuditOptions()`, `viteSsrConfig()`), then add the core integrations: Tailwind, Svelte, `propsForThat()` from `@astro-v7/shared/integrations/props-for-that`, `@casoon/astro-site-files`, `@casoon/astro-structured-data`, `@casoon/astro-post-audit` and `@casoon/astro-speed-measure`.
+6. Pass a unique port to `devServer()` so the app can run alongside the existing apps.
+7. Add `scripts/generate-og.ts` calling `writeOgImages()` from `@astro-v7/shared/utils/og`, and `src/i18n/index.ts` with `createTranslator()` from `@astro-v7/shared/utils/i18n`.
+8. Add root scripts such as `dev:<name>`, `build:<name>` and `preview:<name>` from the workspace root.
+9. Add an optional Playwright project in `playwright.config.ts` plus tests under `e2e/<name>/`.
 
 ## Deployment
 
@@ -309,7 +309,7 @@ Before the first deploy of your own project:
 
    The option must stay under `security.csp` — a top-level `csp` key is silently ignored by Astro, and the site then ships without any policy. Scripts in `<head>` must be files in `public/` (like `theme-init.js`), not inline: Astro inserts the CSP `<meta>` after them, so they would run unprotected. `e2e/*/csp.spec.ts` fails on any violation.
 
-Shared Astro options (i18n, CSP, image service, post-audit rules, the `vite.ssr.optimizeDeps` pin list) live in `shared/src/config/astro.ts`; each app's `astro.config.mjs` only adds its adapter, integrations and app-specific values.
+Shared Astro options (i18n, CSP, image service, dev server, sitemap, structured data, post-audit rules, the `vite.ssr.optimizeDeps` pin list) live in `shared/src/config/astro.ts`; each app's `astro.config.mjs` only adds its adapter, integrations and app-specific values.
 
 ### Other platforms (Node.js, Vercel, Netlify)
 
@@ -318,20 +318,6 @@ Three config changes per app:
 1. **Swap the adapter** in `astro.config.mjs` (`@astrojs/node`, `@astrojs/vercel`, `@astrojs/netlify`)
 2. **Enable Sharp** — override `image.service` with `'astro/assets/services/sharp'` in the app config (the shared base sets the noop service for Workers)
 3. **Delete `wrangler.toml`** — not needed outside Cloudflare
-
-## Astro v7 Highlights
-
-- **Vite 8 + Rolldown** — Rust-based bundler, 15–61% faster builds on real-world sites
-- **Rust `.astro` compiler** — Faster compilation, stricter HTML validation
-- **Sätteri markdown** — GFM and heading anchors without plugins
-- **`compressHTML: 'jsx'`** — Explicit whitespace mode, visible in config
-- **Stable advanced routing** — No more `experimental.advancedRouting` flag
-- **`@astrojs/cloudflare` v14** — Full workerd parity across dev, prerender and production
-- **`astro dev --background`** — Background dev server for AI coding agents and CI workflows
-
-## Why a monorepo
-
-Several apps, for example a website, a blog and landing pages, share design tokens, components and tooling and still deploy individually. A new app is a folder under `apps/` that imports from `shared/` (see [Adding Another App](#adding-another-app)).
 
 ## Keeping up to date
 

@@ -1,12 +1,15 @@
 import {
   baseAstroConfig,
   configEnv,
+  devServer,
   postAuditOptions,
   securityTxt,
-  sitemapI18n,
+  sitemapOptions,
+  structuredDataOptions,
   viteSsrConfig,
 } from '@astro-v7/shared/config/astro';
 import { siteCredits } from '@astro-v7/shared/config/site';
+import propsForThat from '@astro-v7/shared/integrations/props-for-that';
 import { validateEnv } from '@astro-v7/shared/utils/env';
 import cloudflare from '@astrojs/cloudflare';
 import mdx from '@astrojs/mdx';
@@ -17,7 +20,6 @@ import speedMeasure from '@casoon/astro-speed-measure';
 import structuredData from '@casoon/astro-structured-data';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
-import propsForThat from '../../integrations/props-for-that.mjs';
 import { envSchema } from './src/env.ts';
 import {
   getBlogLlmsSection,
@@ -51,18 +53,11 @@ export default defineConfig({
   site: env.PUBLIC_SITE_URL,
   adapter: cloudflare(),
 
-  // Fixed, unique port so projects scaffolded from this template don't all default to 4321 —
-  // sharing a port across projects means the browser serves stale cached assets/cookies from
-  // whichever project last ran on it. Change this to a free port when starting a new project
-  // (check other repos under ~/GitHub for ports already in use).
-  server: {
-    host: true,
-    port: 4322,
-  },
+  server: devServer(4322),
 
   integrations: [
     svelte(),
-    propsForThat({ enabled: true }),
+    propsForThat(),
     mdx({
       shikiConfig: {
         wrap: true,
@@ -70,19 +65,12 @@ export default defineConfig({
       },
     }),
     siteFiles({
-      sitemap: {
-        i18n: sitemapI18n,
+      sitemap: sitemapOptions({
         // Posts come from sources exactly once, with their real frontmatter dates.
         exclude: [/\/blog(?:\/|$)/],
-        // Google ignores <priority> and <changefreq>; keep the sitemap to loc, lastmod, hreflang.
-        includeDeprecatedTags: false,
         // gray-matter reads MDX frontmatter directly — getCollection() unavailable in build hooks
         sources: [getBlogSitemapEntries],
-        audit: {
-          warnOnEmpty: true,
-          errorOnDuplicates: true,
-        },
-      },
+      }),
       robots: { preset: 'seoOnly' },
       humans: siteCredits,
       security: securityTxt(env.PUBLIC_SECURITY_CONTACT, env.PUBLIC_SITE_URL),
@@ -117,14 +105,11 @@ export default defineConfig({
         ],
       },
     }),
-    structuredData({
-      generateMeta: true,
-      siteName: env.PUBLIC_SITE_NAME,
-      defaultArticlePublisher: { name: env.PUBLIC_SITE_NAME },
-      // Recommended-field warnings ask for business data (address, phone, sameAs, …) that a
-      // template can't provide. JSON-LD validity is still checked by post-audit (check_json_ld).
-      warnOnMissingRecommended: false,
-    }),
+    structuredData(
+      structuredDataOptions(env.PUBLIC_SITE_NAME, {
+        defaultArticlePublisher: { name: env.PUBLIC_SITE_NAME },
+      })
+    ),
     speedMeasure(),
     postAudit(postAuditOptions(['blog/index.html', '404.html'])),
   ],

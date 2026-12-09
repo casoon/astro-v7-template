@@ -4,6 +4,7 @@ Astro v7 monorepo template: `apps/starter` (landing page + contact form + i18n) 
 
 ## Dependency Rules
 - Apps only import from `@astro-v7/shared` — no cross-imports between `apps/`
+- Code both apps need goes into `shared/` once: Astro option helpers (`shared/src/config/astro.ts`), integrations (`shared/src/integrations/`), OG generation (`writeOgImages()`), `createTranslator()` — apps keep only their own values
 - Versions live in the pnpm catalog (`pnpm-workspace.yaml`); apps inherit from there
 - Icons: `@lucide/svelte` (not the deprecated `lucide-svelte`)
 - Sitemap, robots and other site meta-files via `@casoon/astro-site-files` (replaces the older `@casoon/astro-sitemap` and `@casoon/astro-crawler-policy`)

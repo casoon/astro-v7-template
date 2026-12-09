@@ -80,11 +80,47 @@ export const baseAstroConfig = {
   },
 } as const;
 
+/**
+ * Dev server on a fixed, unique port so projects scaffolded from this template don't all
+ * default to 4321 — sharing a port across projects means the browser serves stale cached
+ * assets/cookies from whichever project last ran on it. Pick a free port per app when
+ * starting a new project (check other repos for ports already in use).
+ */
+export function devServer(port: number) {
+  return { host: true, port };
+}
+
 /** Sitemap hreflang mapping for `@casoon/astro-site-files`. */
 export const sitemapI18n = {
   defaultLocale: 'en',
   locales: { en: 'en', de: 'de-DE' },
 };
+
+/** `sitemap` options for `@casoon/astro-site-files`; app-specific options are merged in. */
+export function sitemapOptions<T extends object>(options: T) {
+  return {
+    i18n: sitemapI18n,
+    // Google ignores <priority> and <changefreq>; keep the sitemap to loc, lastmod, hreflang.
+    includeDeprecatedTags: false,
+    audit: {
+      warnOnEmpty: true,
+      errorOnDuplicates: true,
+    },
+    ...options,
+  };
+}
+
+/** Options for `@casoon/astro-structured-data`; app-specific options are merged in. */
+export function structuredDataOptions<T extends object>(siteName: string, options?: T) {
+  return {
+    generateMeta: true,
+    siteName,
+    // Recommended-field warnings ask for business data (address, phone, sameAs, …) that a
+    // template can't provide. JSON-LD validity is still checked by post-audit (check_json_ld).
+    warnOnMissingRecommended: false,
+    ...options,
+  };
+}
 
 /**
  * `/.well-known/security.txt` options for `@casoon/astro-site-files`, or `undefined` when no

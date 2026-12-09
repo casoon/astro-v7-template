@@ -20,9 +20,7 @@ ZOD=$(get_version "zod")
 
 # pnpm version from package.json packageManager field
 PNPM=$(grep '"packageManager"' package.json | sed 's/.*pnpm@//' | tr -d '",')
-
-# nosecrets version from root package.json
-NOSECRETS=$(grep '"@casoon/nosecrets"' package.json | sed 's/.*\^//' | tr -d '", ')
+NOSECRETS=$(get_version '"@casoon/nosecrets"')
 
 # Escape hyphens for shields.io (- is a separator, use -- for literal hyphen)
 escape_shields() { echo "$1" | sed 's/-/--/g'; }

@@ -12,7 +12,7 @@
     "./styles/*": "./src/styles/*",
     "./layouts/*": "./src/layouts/*",
     "./components/*": "./src/components/*",
-    "./seo/*": "./src/seo/*",
+    "./integrations/*": "./src/integrations/*.ts",
     ".": "./src/utils/index.ts",
     "./utils": "./src/utils/index.ts",
     "./utils/*": "./src/utils/*.ts"

@@ -1150,7 +1150,7 @@ src/
 │       └── PageSEO.astro     # Meta + OG + JSON-LD
 │
 ├── content/                  # [blog template only]
-│   └── posts/
+│   └── blog/<locale>/<slug>.mdx
 │
 ├── content.config.ts         # [blog] glob() loader
 │

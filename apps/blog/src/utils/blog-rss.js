@@ -1,5 +1,5 @@
 /**
- * Sitemap source helper for blog posts.
+ * Build-time helpers for blog posts (sitemap, llms.txt, RSS, OG images).
  * Uses gray-matter to read MDX frontmatter directly because Astro's
  * getCollection() is unavailable inside the astro:build:done hook.
  */
@@ -10,7 +10,7 @@ import matter from 'gray-matter';
 
 const blogContentDir = fileURLToPath(new URL('../content/blog', import.meta.url));
 
-function getPublishedPosts() {
+export function getPublishedPosts() {
   const files = readdirSync(blogContentDir, { recursive: true, encoding: 'utf-8' }).filter(
     (f) => f.endsWith('.mdx') || f.endsWith('.md')
   );

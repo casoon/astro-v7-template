@@ -8,7 +8,9 @@
 - **Dependencies:** Updated workspace packages (Astro 7.4.14, Svelte 5.60, Wrangler 4.171, Biome 2.6.10 with migrated config, Playwright 1.65); TypeScript stays on 6 and Node types on 24.
 - **Dependencies:** `@casoon/astro-site-files` 0.9.1, `@casoon/astro-structured-data` 2.10.0, `@casoon/astro-webvitals` 0.6.0 and `@casoon/nosecrets` 0.5.2.
 - **Sitemap:** Both apps write sitemaps without `<priority>` and `<changefreq>` (`includeDeprecatedTags: false`), which Google ignores; `lastmod` comes from each page's own modified date.
-- **Docs:** README explains the monorepo, how to keep the template up to date and its setup for coding agents; the retired product website link is gone.
+- **Shared code:** Both apps take OG image generation (`writeOgImages()`), the `t(locale)` helper (`createTranslator()`), the prop-for-that integration (now `@astro-v7/shared/integrations/props-for-that`) and the dev server, sitemap and structured-data options (`devServer()`, `sitemapOptions()`, `structuredDataOptions()`) from `@astro-v7/shared` instead of keeping copies; the blog's OG images now skip drafts.
+- **Dependencies:** `@playwright/test` and `@casoon/nosecrets` versions live in the pnpm catalog like all others.
+- **Docs:** README explains the monorepo, how to keep the template up to date and its setup for coding agents; overlapping sections are merged and stale version and sitemap details are corrected; the retired product website link is gone.
 
 ### Fixed
 
