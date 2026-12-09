@@ -1,13 +1,16 @@
 # Beispiel-Projektdefinition: Blog / Content
+# Schema: ../phases/01-discovery.md (Schritt 4 — Projekt-YAML)
 
 projekt:
   name: "The Astro Developer"
   template: blog
   sprachen: [de, en]
+  erstellungsdatum: "2026-03-02"
 
 auftraggeber:
   name: "Jörn Seidel"
-  typ: "Personal Brand / Developer Blog"
+  branche: "Personal Brand / Developer Blog"
+  groesse: "Solo"
   beschreibung: >
     Technischer Blog über Astro, Webperformance und moderne Webentwicklung.
     Zielgruppe: JavaScript-Entwickler, die von React/Next.js zu Astro wechseln
@@ -16,15 +19,19 @@ auftraggeber:
 ziel:
   primaer: "Newsletter-Abonnenten gewinnen"
   sekundaer: "Freelance-Anfragen über Blog-Reputation"
-  cta: "Wöchentlichen Newsletter abonnieren"
+  cta_text: "Wöchentlichen Newsletter abonnieren"
+  cta_ziel: "Anmeldeformular auf /newsletter/ → Double-Opt-in-Mail des Newsletter-Anbieters"
   metriken:
     - "1000 Newsletter-Abonnenten in 6 Monaten"
     - "5000 monatliche Seitenaufrufe nach 3 Monaten"
     - "2-3 Freelance-Anfragen pro Monat"
+  traffic_quellen: [SEO, Social, Empfehlungen]
 
 zielgruppe:
-  persona: >
-    Lisa, 29, Frontend-Entwicklerin bei einer Agentur in München.
+  persona_name: "Lisa"
+  alter: "29"
+  beruf: "Frontend-Entwicklerin bei einer Agentur in München"
+  situation: >
     Frustriert von der Komplexität von Next.js für einfache Websites.
     Hat von Astro gehört, aber noch nie tiefgehend damit gearbeitet.
     Liest Blogs in Mittagspausen oder abends.
@@ -32,10 +39,13 @@ zielgruppe:
   groesstes_problem: >
     Next.js ist zu komplex und zu langsam für ihre Kundenprojekte.
     Sie sucht einen besseren Weg, aber hat Angst, etwas Wichtiges zu verpassen.
+  groesster_wunsch: "Kundenprojekte schneller und mit weniger Overhead ausliefern — mit einem Stack, den sie vertreten kann"
   einwaende:
     - "Ist Astro stabil genug für Produktionsprojekte?"
     - "Lohnt sich der Lernaufwand?"
     - "Was wenn Kunden Vue oder React wollen?"
+  nicht_zielgruppe: "Einsteiger ohne JavaScript-Grundlagen; Leser, die fertige Copy-paste-Snippets ohne Kontext suchen"
+  bewusstseinsstufe: loesungs-bewusst
   entscheidungsfaktor: "Konkrete Beispiele, echte Projekte, keine theoretischen Tutorials"
 
 marke:
@@ -44,7 +54,18 @@ marke:
     Echte Projekte, echte Fehler, echte Lösungen.
     Kein Affiliate-Spam, keine gesponserten Beiträge.
   adjektive: [direkt, technisch, ehrlich, praktisch, fokussiert]
-  tabu: [oberflächlich, sponsored, clickbait, aufgebläht, theoretisch]
+  tabu_adjektive: [oberflächlich, sponsored, clickbait, aufgebläht, theoretisch]
+  tonalitaet: >
+    Wie ein erfahrener Kollege beim Code Review.
+    Direkt, kein Bullshit, aber auch nicht arrogant.
+    Fehler eingestehen. Meinungen vertreten.
+  stimmt_nicht_wenn: "„10 unglaubliche Astro-Tricks, die du kennen MUSST!“"
+  referenzen:
+    - "joshwcomeau.com — Tiefe, Qualität, persönliche Note"
+  misstrauens_signale:
+    - "Affiliate-Links ohne Kennzeichnung"
+    - "Newsletter-Popup vor dem ersten Absatz"
+    - "Veraltete Codebeispiele ohne Versionsangabe"
 
 inhalt:
   content_typen:
@@ -65,20 +86,78 @@ inhalt:
 
   seiten:
     - route: "/"
+      zweck: "Neueste Artikel, Newsletter-CTA"
       headline: "Astro, Performance & modernes Web — aus der Praxis"
       cta: "Newsletter abonnieren"
     - route: "/blog/"
+      zweck: "Artikelübersicht"
       headline: "Alle Artikel"
-    - route: "/blog/[id]/"
-      typ: "Article"
-    - route: "/ueber-mich/"
+    - route: "/blog/[...slug]/"
+      zweck: "Artikel (JSON-LD Article), Newsletter-CTA am Ende"
+    - route: "/about/"
+      zweck: "Autor vorstellen, Freelance-Anfragen"
       headline: "Wer schreibt hier?"
     - route: "/newsletter/"
+      zweck: "Primäre Conversion"
       headline: "Wöchentliche Einblicke aus der Astro-Praxis"
-
+    # de jeweils unter /de/ mit demselben Slug (/de/blog/<slug>/), keine lokalisierten Slugs
+  vorhanden:
+    - "Erste Artikel-Entwürfe (nur Deutsch)"
+    - "Portraitfoto"
+  fehlend:
+    - "Englische Fassungen aller Artikel"
+    - "Blog-Cover pro Artikel"
+    - "Newsletter-Willkommensmail"
   sprachen: [de, en]
-  rss: true
-  sitemap: true
+
+technisch:
+  custom_domain: "Eigene Domain des Autors"
+  analytics: "Cookielos; Web-Vitals des Templates, kein externes Tracking"
+  formulare:
+    - "Newsletter-Anmeldung → Newsletter-Anbieter (Double-Opt-in)"
+  integrationen: ["Newsletter-Anbieter (offen)"]
+  besonderheiten:
+    - "RSS-Feed (im Blog-Template enthalten)"
+    - "Jeder Artikel muss in de und en existieren, sonst bricht der Build ab — oder Blog einsprachig umbauen"
+    - "Newsletter-Formular eines Drittanbieters braucht CSP-Erweiterung (form-action / connect-src)"
+    - "Code-Highlighting in MDX, Codebeispiele mit Versionsangabe"
+  zeitrahmen: "Start mit 4 Artikeln in beiden Sprachen, kein harter Termin"
+  pflege_budget: "Eigene Zeit: ca. 1 Tag pro Woche für Artikel"
+
+wettbewerber:
+  - name: "docs.astro.build"
+    url: "https://docs.astro.build"
+    typ: indirekt
+    staerken:
+      - "Offizielle Doku, aktuell"
+    schwaechen:
+      - "Kein Praxiskontext, keine Meinungen"
+    differenzierungspotenzial: "Erfahrungen aus echten Kundenprojekten"
+  - name: "CSS-Tricks / Smashing Magazine"
+    url: "https://www.smashingmagazine.com"
+    typ: indirekt
+    staerken:
+      - "Große Tech-Blogs, hohe Reichweite"
+    schwaechen:
+      - "Nicht Astro-fokussiert, zu breit"
+    differenzierungspotenzial: "Fokus auf Astro und Performance, auf Deutsch"
+
+inspiration:
+  - website: "https://www.joshwcomeau.com"
+    element: "Tiefe, Qualität, persönliche Note"
+    adaptation: "Ausführliche Deep-Dives mit eigener Meinung und Fehlern aus der Praxis"
+
+annahmen:
+  - frage: "F20 — Sprachen"
+    aussage: "Default-Locale bleibt en (ohne Präfix), de unter /de/; jeder Artikel in beiden Sprachen"
+    basis: "Template-Standard und Build-Regel in apps/blog/src/utils/blog-posts.ts"
+    konfidenz: niedrig
+    validiert: false
+    validierungskommentar: "Zielgruppe ist deutschsprachig (Keywords) — klären, ob de Default wird oder der Blog einsprachig bleibt"
+
+# projektziele_review: wird in Phase 6 ausgefüllt
+
+# --- Vorgriff auf spätere Phasen (Schema: ../phases/02-creative-direction.md, ../phases/03-architecture-and-content.md) ---
 
 creative_direction:
   positioning_statement: >
@@ -104,11 +183,6 @@ creative_direction:
       Inter für Lesbarkeit in langen Texten.
       JetBrains Mono für Code: das beste Developer-Font.
 
-  tonalitaet: >
-    Wie ein erfahrener Kollege beim Code Review.
-    Direkt, kein Bullshit, aber auch nicht arrogant.
-    Fehler eingestehen. Meinungen vertreten.
-
 seo:
   hauptkeywords:
     - "Astro Tutorial Deutsch"
@@ -118,14 +192,3 @@ seo:
   long_tail:
     - "Astro Content Collections Deutsch"
     - "Astro v7 Migration Guide"
-
-wettbewerber:
-  - name: "docs.astro.build"
-    beschreibung: "Offizielle Doku"
-    luecke: "Kein Praxiskontext, keine Meinungen"
-  - name: "CSS-Tricks / Smashing Magazine"
-    beschreibung: "Große Tech-Blogs"
-    luecke: "Nicht Astro-fokussiert, zu breit"
-  - name: "joshwcomeau.com"
-    beschreibung: "Developer Personal Blog"
-    inspiration: "Tiefe, Qualität, persönliche Note"

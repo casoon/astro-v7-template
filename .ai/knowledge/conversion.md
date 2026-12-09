@@ -112,7 +112,7 @@ Multi-Step Formulare bei vielen Feldern:
 
 ### Erfolgs-Feedback
 ```astro
-{result?.data?.success && (
+{result?.data?.delivered && (
   <div role="alert" aria-live="assertive" class="success-message">
     <CheckIcon aria-hidden="true" />
     <p>
@@ -128,6 +128,8 @@ Elemente:
 - Konkrete Zeitangabe ("innerhalb von 24 Stunden")
 - Nächster Schritt klar ("Wir melden uns")
 - Keine generische "Nachricht gesendet"-Meldung
+
+Im Starter gibt die Action `{ delivered }` zurück; solange `deliverContactMessage()` ein Stub ist (`false`), zeigt die Seite einen Demo-Hinweis statt der Erfolgsmeldung (`apps/starter/src/components/ContactPage.astro`).
 
 ## Risikominimierung
 

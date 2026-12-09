@@ -1,13 +1,16 @@
 # Beispiel-Projektdefinition: SaaS Produkt
+# Schema: ../phases/01-discovery.md (Schritt 4 — Projekt-YAML)
 
 projekt:
   name: "TaskFlow"
   template: starter
   sprachen: [de, en]
+  erstellungsdatum: "2026-03-02"
 
 auftraggeber:
   name: "TaskFlow GmbH"
   branche: "B2B SaaS / Projektmanagement"
+  groesse: "KMU"
   beschreibung: >
     SaaS-Tool für agile Teams, das Aufgabenmanagement, Zeiterfassung
     und Teamkommunikation in einer Oberfläche vereint.
@@ -15,23 +18,30 @@ auftraggeber:
 
 ziel:
   primaer: "Trial-Registrierungen generieren (14 Tage kostenlos)"
-  cta: "14 Tage kostenlos testen"
+  cta_text: "14 Tage kostenlos testen"
+  cta_ziel: "Registrierungsseite der App (Subdomain), Trial ohne Kreditkarte"
   metriken:
     - "Trial-Registrierungen pro Monat: Ziel 200"
     - "Trial-to-Paid Conversion: Ziel 15%"
     - "CAC: unter 80 EUR"
+  traffic_quellen: [SEO, Paid, Empfehlungen]
 
 zielgruppe:
-  persona: >
-    Max, 34, CTO in einem Berliner Startup mit 20 Mitarbeitern.
+  persona_name: "Max"
+  alter: "34"
+  beruf: "CTO in einem Berliner Startup mit 20 Mitarbeitern"
+  situation: >
     Frustriert von zu vielen Tools (Slack, Jira, Toggl, Notion — alle gleichzeitig).
     Hat keine Zeit für lange Onboardings. Entscheidet selbst, testet kurz, kauft wenn es funktioniert.
   groesstes_problem: "Tool-Chaos: 5 verschiedene Apps, kein gemeinsames Bild"
+  groesster_wunsch: "Ein Ort, an dem das Team sieht, woran gearbeitet wird und wie lange es dauert"
   einwaende:
     - "Wieder ein Tool, das wir lernen müssen"
     - "Wechselkosten zu hoch — wir haben alles in Jira"
     - "Funktioniert das auch für unser Remote-Team?"
     - "Was wenn wir schnell wachsen — skaliert das?"
+  nicht_zielgruppe: "Konzerne mit eigenem Jira-Admin-Team und komplexen Compliance-Workflows"
+  bewusstseinsstufe: loesungs-bewusst
   entscheidungsfaktor: "Kostenloser Trial ohne Kreditkarte, Datenmigration aus Jira"
 
 marke:
@@ -40,26 +50,36 @@ marke:
     vereint — ohne die Komplexität von Jira oder die Chaotik von Notion.
     Setup in 15 Minuten, nicht in 15 Tagen.
   adjektive: [fokussiert, schnell, klar, menschlich, zuverlässig]
-  tabu: [kompliziert, bürokratisch, enterprise-schwer, aufdringlich]
+  tabu_adjektive: [kompliziert, bürokratisch, enterprise-schwer, aufdringlich]
+  tonalitaet: "Präzise, direkt, ohne Marketing-Sprache. Wie ein kluger Kollege."
+  stimmt_nicht_wenn: "„Die All-in-One-Enterprise-Plattform für ganzheitliche Workflow-Orchestrierung.“"
   referenzen:
     - "Linear.app — klares UI, kein Overhead"
     - "Notion — Flexibilität, aber zu viel Freiheit"
     - "Basecamp — Menschlichkeit im B2B-Kontext"
+  misstrauens_signale:
+    - "Preise nur auf Anfrage"
+    - "Trial nur mit Kreditkarte"
+    - "Keine echten Produktscreenshots"
 
 inhalt:
   seiten:
     - route: "/"
+      zweck: "Problem benennen, Trial starten"
       headline: "Schluss mit Tool-Chaos. Alle Aufgaben. Eine Oberfläche."
       cta: "14 Tage kostenlos testen"
     - route: "/features/"
+      zweck: "Einwände zu Lernaufwand und Migration entkräften"
       headline: "Was TaskFlow kann"
       cta: "Jetzt testen"
-    - route: "/preise/"
+    - route: "/pricing/"
+      zweck: "Preise transparent machen"
       headline: "Ehrliche Preise. Keine Überraschungen."
       cta: "Kostenlos starten"
     - route: "/contact/"
+      zweck: "Sales- und Supportfragen"
       headline: "Fragen? Wir antworten innerhalb von 24 Stunden."
-  sprachen: [de, en]
+    # de jeweils unter /de/ mit demselben Slug (/de/pricing/), keine lokalisierten Slugs
   vorhanden:
     - "Logo (SVG)"
     - "Produktscreenshots"
@@ -68,6 +88,81 @@ inhalt:
     - "Hero-Bild"
     - "Team-Fotos"
     - "Feature-Illustrationen"
+  sprachen: [de, en]
+
+technisch:
+  custom_domain: "Marketing-Site auf der Hauptdomain, App auf Subdomain"
+  analytics: "Cookielos; Trial-Conversion wird in der App gemessen"
+  formulare:
+    - "Kontaktformular → Support-Postfach; deliverContactMessage() muss angebunden werden"
+  integrationen: ["Link zur Registrierung in der App", "CRM für Sales-Anfragen (offen)"]
+  besonderheiten:
+    - "Registrierung läuft in der App, nicht auf der Marketing-Site"
+    - "Produktscreenshots in Light und Dark"
+  zeitrahmen: "Go-live zum Launch der Version 2.0 (Q2)"
+  pflege_budget: "Laufend — Marketing-Team pflegt Features und Preise selbst"
+
+wettbewerber:
+  - name: "Jira"
+    url: "https://www.atlassian.com/de/software/jira"
+    typ: direkt
+    staerken:
+      - "Marktführer, bekannt"
+      - "Sehr umfangreich, erweiterbar"
+      - "Enterprise-Tauglich"
+    schwaechen:
+      - "Überwältigend komplex für kleine Teams"
+      - "Langsam, UI veraltet"
+      - "Teuer bei Wachstum"
+    differenzierungspotenzial: "Setup in 15 Minuten, Migration aus Jira inklusive"
+
+  - name: "Linear"
+    url: "https://linear.app"
+    typ: direkt
+    staerken:
+      - "Sehr schnell und schönes UI"
+      - "Entwickler-freundlich"
+    schwaechen:
+      - "Keine Zeiterfassung"
+      - "Keine Kommunikation eingebaut"
+    differenzierungspotenzial: "Zeit und Kommunikation in derselben Oberfläche"
+
+  - name: "Notion"
+    url: "https://notion.so"
+    typ: indirekt
+    staerken:
+      - "Extrem flexibel"
+      - "Bekannt und beliebt"
+    schwaechen:
+      - "Kein echtes Projektmanagement"
+      - "Zu viel Freiheit führt zu Chaos"
+    differenzierungspotenzial: "Feste Struktur statt leerer Seite"
+
+inspiration:
+  - website: "https://linear.app"
+    element: "Klares UI, kein Overhead, Produkt steht im Mittelpunkt"
+    adaptation: "Hero mit echtem Produktscreenshot statt Illustration"
+  - website: "https://basecamp.com"
+    element: "Menschliche, direkte Sprache im B2B-Kontext"
+    adaptation: "Tonalität der Feature-Texte"
+
+annahmen:
+  - frage: "F18 — Produktscreenshots"
+    aussage: "Hochauflösend und aktuell"
+    basis: "Kunde nennt Screenshots als vorhanden"
+    konfidenz: mittel
+    validiert: false
+    validierungskommentar: "Bitte Screenshots liefern"
+  - frage: "F20 — Sprachen"
+    aussage: "Default-Locale bleibt en (ohne Präfix), de unter /de/"
+    basis: "Template-Standard; internationale Zielgruppe"
+    konfidenz: mittel
+    validiert: false
+    validierungskommentar: "Klären, ob de Hauptmarkt ist — dann Default-Locale umstellen"
+
+# projektziele_review: wird in Phase 6 ausgefüllt
+
+# --- Vorgriff auf Phase 2 (Schema: ../phases/02-creative-direction.md) ---
 
 creative_direction:
   positioning_statement: >
@@ -91,41 +186,3 @@ creative_direction:
     begruendung: >
       Inter für maximale Lesbarkeit in UI-Kontexten.
       JetBrains Mono für Code-Snippets in der Feature-Sektion.
-
-  tonalitaet: "Präzise, direkt, ohne Marketing-Sprache. Wie ein kluger Kollege."
-
-wettbewerber:
-  - name: "Jira"
-    url: "https://www.atlassian.com/de/software/jira"
-    staerken:
-      - "Marktführer, bekannt"
-      - "Sehr umfangreich, erweiterbar"
-      - "Enterprise-Tauglich"
-    schwaechen:
-      - "Überwältigend komplex für kleine Teams"
-      - "Langsam, UI veraltet"
-      - "Teuer bei Wachstum"
-
-  - name: "Linear"
-    url: "https://linear.app"
-    staerken:
-      - "Sehr schnell und schönes UI"
-      - "Entwickler-freundlich"
-    schwaechen:
-      - "Keine Zeiterfassung"
-      - "Keine Kommunikation eingebaut"
-
-  - name: "Notion"
-    url: "https://notion.so"
-    staerken:
-      - "Extrem flexibel"
-      - "Bekannt und beliebt"
-    schwaechen:
-      - "Kein echtes Projektmanagement"
-      - "Zu viel Freiheit führt zu Chaos"
-
-annahmen:
-  - frage: "Produktscreenshots Qualität"
-    annahme: "Hochauflösend und aktuell"
-    konfidenz: mittel
-    validierung: "Bitte Screenshots liefern"

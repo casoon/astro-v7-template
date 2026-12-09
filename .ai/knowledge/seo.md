@@ -2,134 +2,65 @@
 
 ## Meta-Tags (jede Seite)
 
+Keine eigene `PageSEO`-Komponente: `shared/src/layouts/BaseLayout.astro` erzeugt `<title>`, `robots` und über `@casoon/astro-structured-data` (`generateMeta`, Optionen aus `structuredDataOptions()` in `shared/src/config/astro.ts`) Description, Canonical, hreflang, Open Graph und Twitter Card aus den Layout-Props:
+
 ```astro
----
-// src/components/seo/PageSEO.astro
-export interface Props {
-  title: string;           // max 60 Zeichen
-  description: string;     // max 160 Zeichen
-  ogImage?: string;        // absolute URL, 1200x630
-  canonical?: string;      // absolutes URL
-  noindex?: boolean;
-}
----
-
-<title>{title}</title>
-<meta name="description" content={description} />
-<link rel="canonical" href={canonical ?? Astro.url.href} />
-
-<!-- Open Graph -->
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
-<meta property="og:image" content={ogImage} />
-<meta property="og:url" content={Astro.url.href} />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="[Sitename]" />
-<meta property="og:locale" content={Astro.currentLocale === 'en' ? 'en_US' : 'de_DE'} />
-
-<!-- Twitter/X -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={ogImage} />
-
-<!-- Robots -->
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+<BaseLayout
+  title="…"            // 50–60 Zeichen
+  description="…"      // 120–160 Zeichen
+  lang={locale}        // 'en' | 'de'
+  siteName={env.PUBLIC_SITE_NAME}
+  ogImage={ogImage}    // absolute URL, 1200×630 (fehlt → /og/home.png)
+  robots="noindex, nofollow"  // optional, entfernt zugleich die hreflang-Alternates
+/>
 ```
+
+OG-Bilder (1200×630 PNG unter `public/og/`) erzeugt jede App vor dem Build mit `pnpm generate:og` (`scripts/generate-og.ts` → `writeOgImages()` aus `@astro-v7/shared/utils/og`); `build` ruft das automatisch auf.
 
 ## JSON-LD Schemas
 
-### Organization (Startseite)
+`BaseLayout` liefert bereits Organization (Daten aus `siteProfile` in `shared/src/config/site.ts`), WebSite, WebPage und — bei `articleDate` + `ogImage` — Article. Nicht doppelt anlegen.
 
-```astro
-<script type="application/ld+json" set:html={JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Unternehmensname",
-  "url": Astro.site?.href,
-  "logo": `${Astro.site}logo.png`,
-  "description": "Kurzbeschreibung",
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "contactType": "customer service",
-    "email": "info@example.com",
-    "availableLanguage": ["German", "English"]
-  },
-  "sameAs": [
-    "https://linkedin.com/company/...",
-    "https://twitter.com/..."
-  ]
-})} />
-```
+Weitere Schemas über die Komponenten aus `@casoon/astro-structured-data/components` statt handgeschriebenem `<script set:html={JSON.stringify(…)}>` (`set:html` nur mit Sanitizing, siehe `CLAUDE.md`). Verfügbar u.a. `LocalBusinessSchema`, `BreadcrumbSchema`, `FAQSchema`, `ProductSchema`, `EventSchema`.
 
 ### LocalBusiness (Kontaktseite)
 
 ```astro
-<script type="application/ld+json" set:html={JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Unternehmensname",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Musterstraße 1",
-    "addressLocality": "Hamburg",
-    "postalCode": "20095",
-    "addressCountry": "DE"
-  },
-  "telephone": "+49 40 ...",
-  "email": "info@example.com",
-  "url": Astro.site?.href,
-  "openingHours": "Mo-Fr 09:00-17:00"
-})} />
+---
+import { LocalBusinessSchema } from '@casoon/astro-structured-data/components';
+---
+<LocalBusinessSchema
+  slot="head"
+  name="Unternehmensname"
+  url={Astro.site?.href}
+  telephone="+49 40 ..."
+  email="info@example.com"
+  address={{
+    streetAddress: 'Musterstraße 1',
+    addressLocality: 'Hamburg',
+    postalCode: '20095',
+    addressCountry: 'DE',
+  }}
+/>
 ```
 
-### Article (Blog-Post)
-
-```astro
-<script type="application/ld+json" set:html={JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": post.data.title,
-  "description": post.data.description,
-  "datePublished": post.data.publishDate.toISOString(),
-  "dateModified": post.data.updatedDate?.toISOString() ?? post.data.publishDate.toISOString(),
-  "author": {
-    "@type": "Person",
-    "name": "Autor Name"
-  },
-  "image": ogImageUrl,
-  "publisher": {
-    "@type": "Organization",
-    "name": "Unternehmensname",
-    "logo": {
-      "@type": "ImageObject",
-      "url": `${Astro.site}logo.png`
-    }
-  }
-})} />
-```
+Öffnungszeiten, `geo`, `areaServed`: Props des Pakets bzw. Skill `local-business-seo`.
 
 ### BreadcrumbList (alle Unterseiten)
 
+Aus der URL abgeleitet: `AutoBreadcrumbSchema` (so in `apps/blog/src/components/PostPage.astro`). Explizit:
+
 ```astro
-<script type="application/ld+json" set:html={JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Start",
-      "item": Astro.site?.href
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Aktuelle Seite",
-      "item": Astro.url.href
-    }
-  ]
-})} />
+---
+import { BreadcrumbSchema } from '@casoon/astro-structured-data/components';
+---
+<BreadcrumbSchema
+  slot="head"
+  items={[
+    { name: 'Start', url: new URL('/', Astro.site).href },
+    { name: 'Aktuelle Seite', url: Astro.url.href },
+  ]}
+/>
 ```
 
 ## Title-Formel
@@ -162,34 +93,36 @@ Länge: 120-160 Zeichen
 
 ## i18n SEO
 
-```astro
-<!-- Hreflang auf allen Seiten -->
-<link rel="alternate" hreflang="de" href={`${Astro.site}${deUrl}`} />
-<link rel="alternate" hreflang="en" href={`${Astro.site}en/${enUrl}`} />
-<link rel="alternate" hreflang="x-default" href={`${Astro.site}${deUrl}`} />
+hreflang erzeugt `BaseLayout` automatisch (`en`, `de`, `x-default` → `en`, gepaart über den Pfad mit `switchLocalePath()`):
+
+```html
+<link rel="alternate" hreflang="en" href="https://example.com/contact/" />
+<link rel="alternate" hreflang="de" href="https://example.com/de/contact/" />
+<link rel="alternate" hreflang="x-default" href="https://example.com/contact/" />
 ```
+
+Voraussetzung: gleicher Slug in allen Locales. Fehlt eine Übersetzung eines Blog-Posts, bricht der Build ab (`apps/blog/src/utils/blog-posts.ts`).
 
 ## Sitemap
 
-Automatisch via `@casoon/astro-site-files`. Konfiguration:
+Automatisch via `@casoon/astro-site-files`, Optionen über `sitemapOptions()` aus `shared/src/config/astro.ts` (hreflang-Paare `en`/`de-DE`, `includeDeprecatedTags: false` — kein `changefreq`/`priority`, Google ignoriert beides):
 
-```typescript
-// astro.config.ts
-import casoonSiteFiles from '@casoon/astro-site-files';
+```javascript
+// apps/*/astro.config.mjs
+import { sitemapOptions } from '@astro-v7/shared/config/astro';
+import siteFiles from '@casoon/astro-site-files';
+
+// On-Demand-Routen (prerender = false) haben keine Datei in dist
+const onDemandRoutes = ['/contact/', '/de/contact/'];
 
 export default defineConfig({
-  site: 'https://example.com',
   integrations: [
-    casoonSiteFiles({
-      sitemap: {
-        changefreq: 'weekly',
-        priority: 0.7,
-        exclude: ['/legal/', '/privacy/'],
-      },
-      robots: {
-        allow: ['/'],
-        disallow: ['/api/', '/admin/'],
-      },
+    siteFiles({
+      sitemap: sitemapOptions({
+        exclude: ['/web-vitals/'],
+        sources: [() => onDemandRoutes.map((loc) => ({ loc }))],
+      }),
+      robots: { preset: 'seoOnly', disallow: ['/api/', '/web-vitals/'] },
     }),
   ],
 });
@@ -206,6 +139,8 @@ Disallow: /admin/
 Sitemap: https://example.com/sitemap.xml
 ```
 
+Wird von `@casoon/astro-site-files` (`robots`-Option) erzeugt, nicht von Hand in `public/` ablegen.
+
 ## URL-Struktur
 
 ```
@@ -220,7 +155,7 @@ i18n:
   en: /                     (default, kein prefix)
   de: /de/
   en: /blog/my-post/
-  de: /de/blog/mein-post/
+  de: /de/blog/my-post/     (gleicher Slug in allen Locales — sonst Build-Fehler)
 ```
 
 ## Core Web Vitals & SEO

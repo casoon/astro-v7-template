@@ -14,6 +14,8 @@ Tailwind v4 hat keine `tailwind.config.js` mehr. Alles in CSS:
 }
 ```
 
+Im Repo: `apps/*/src/styles/app.css` importiert `tailwindcss`, dann `@astro-v7/shared/styles/global` und `…/theme`, die `@fontsource`-Schriften und scannt `shared/src` per `@source`. Eigene Tokens gehören nicht hierher, sondern in `shared/src/styles/` (siehe Design Token System).
+
 ## OKLCH Farben
 
 OKLCH ist der Standard für neue Design Tokens in diesem Projekt. Bestehende Werte nicht ohne Grund umformatieren.
@@ -48,7 +50,7 @@ Beispiel-Palette aufbauen:
 ## Vite Plugin (statt PostCSS)
 
 ```typescript
-// astro.config.ts
+// apps/*/astro.config.mjs
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
@@ -60,70 +62,85 @@ export default defineConfig({
 
 ## Design Token System
 
-Drei Ebenen in `shared/src/styles/variables.css` und `shared/src/styles/theme.css`:
+Drei Ebenen, verteilt auf drei Dateien in `shared/src/styles/`:
+
+| Datei | Inhalt |
+|-------|--------|
+| `variables.css` | `:root`: Primitive (`--color-neutral-50…950`, `--color-primary-50…900`, `--color-success/-warning/-error/-info`), semantische Tokens, Spacing, Radius, Schatten, Motion, z-index, Komponenten-Tokens; `.dark`-Overrides (unlayered) |
+| `theme.css` | `@custom-variant dark` und `@theme` mit den semantischen Tokens als **aufgelöste Light-Werte** → Utilities wie `bg-bg`, `text-text-secondary`, `bg-accent`, `border-border`, `rounded-md` |
+| `global.css` | Base-Styles, `:focus-visible`, `.skip-link`, Reduced Motion für die `props-*`-Demos |
 
 ```css
-@import "tailwindcss";
+/* variables.css — Ebene 1: Primitive (nie direkt in Komponenten) */
+:root {
+  --color-neutral-50: oklch(98% 0 0);
+  --color-neutral-900: oklch(18% 0 0);
+  --color-primary-600: oklch(48% 0.16 220);
 
-/* Ebene 1: Primitive */
-@theme {
-  --primitive-blue-500: oklch(0.55 0.18 250);
-  --primitive-neutral-900: oklch(0.15 0.01 250);
-  --primitive-neutral-50: oklch(0.98 0.005 250);
+  /* Ebene 2: Semantisch */
+  --color-bg: var(--color-neutral-50);
+  --color-text: var(--color-neutral-900);
+  --color-accent: var(--color-primary-600);
+
+  /* Ebene 3: Komponenten */
+  --card-radius: var(--radius-xl);
+  --button-radius: var(--radius-md);
 }
 
-/* Ebene 2: Semantisch */
+/* theme.css — Light-Werte noch einmal, aufgelöst, damit Tailwind Utilities erzeugt */
 @theme {
-  --color-brand: var(--primitive-blue-500);
-  --color-text: var(--primitive-neutral-900);
-  --color-bg: var(--primitive-neutral-50);
-}
-
-/* Ebene 3: Komponenten (als CSS, nicht @theme) */
-@layer components {
-  .card {
-    background: var(--color-bg);
-    color: var(--color-text);
-    border: 1px solid var(--color-border);
-  }
+  --color-bg: oklch(98% 0 0);
+  --color-text: oklch(18% 0 0);
+  --color-accent: oklch(48% 0.16 220);
 }
 ```
+
+Die Light-Werte stehen **doppelt** (`variables.css` und `theme.css`): Jede Änderung an einem semantischen Light-Wert in beiden Dateien nachziehen. Neue semantische Tokens in `:root`, `.dark` **und** `@theme` eintragen.
+
+Utilities statt Rohfarben (`bg-accent`, nicht `bg-[oklch(…)]`). CSS-Variablen ohne eigene Utility in Tailwind v4 als `bg-(--color-x)` oder `bg-[var(--color-x)]` — die v3-Kurzform `bg-[--color-x]` funktioniert nicht.
 
 ## Dark Mode
 
-Class-based (`.dark` auf `<html>`):
+Ausschließlich class-based (`.dark` auf `<html>`), kein `@media (prefers-color-scheme)` im CSS. `public/theme-init.js` setzt die Klasse vor dem ersten Paint (gespeicherte Wahl aus Cookie/localStorage, sonst Systemeinstellung), `ThemeToggle.svelte` schaltet um.
 
 ```css
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    --color-text: var(--primitive-neutral-50);
-    --color-bg: var(--primitive-neutral-900);
-  }
-}
+/* theme.css — dark:-Utilities folgen der Klasse, nicht der Systemeinstellung */
+@custom-variant dark (&:where(.dark, .dark *));
 
+/* variables.css — unlayered, gewinnt gegen @layer theme */
 .dark {
-  --color-text: var(--primitive-neutral-50);
-  --color-bg: var(--primitive-neutral-900);
+  --color-bg: var(--color-neutral-950);
+  --color-text: var(--color-neutral-50);
+  --color-accent: var(--color-primary-400);
 }
 ```
 
+Für jede semantische Farbe eine Dark-Variante in `.dark` definieren.
+
 ## Motion Tokens
 
+Im Template (`variables.css`):
+
 ```css
-@theme {
-  /* Dauer */
-  --duration-fast:   150ms;
-  --duration-normal: 250ms;
-  --duration-slow:   400ms;
-  
-  /* Easing */
-  --ease-in:     cubic-bezier(0.4, 0, 1, 1);
+:root {
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+```
+
+Zusätzliche Easing-Tokens nur bei Bedarf ergänzen, z.B.:
+
+```css
+:root {
   --ease-out:    cubic-bezier(0, 0, 0.2, 1);
-  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+```
 
-/* Reduced Motion */
+Globaler Reduced-Motion-Reset (im Template **nicht** vorhanden — `global.css` deckt nur die `props-*`-Demos ab; einführen oder pro Animation eine eigene Regel schreiben):
+
+```css
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -174,10 +191,11 @@ Statt 15 Utilities inline, Klassen in `@layer components`:
     @apply text-3xl font-bold tracking-tight sm:text-4xl;
   }
   
+  /* nur Blog: @tailwindcss/typography ist dort eingebunden */
   .prose-custom {
     @apply prose prose-lg max-w-none
            prose-headings:font-bold
-           prose-a:text-primary;
+           prose-a:text-accent;
   }
 }
 ```
@@ -223,5 +241,5 @@ Body-Text nicht mit Viewport-Breite skalieren. Fluid Type nur für echte Display
 
 ### Focus Visible
 ```html
-<button class="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+<button class="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
 ```

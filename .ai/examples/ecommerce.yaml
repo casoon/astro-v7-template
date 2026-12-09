@@ -1,17 +1,16 @@
 # Beispiel-Projektdefinition: E-Commerce / Shop
+# Schema: ../phases/01-discovery.md (Schritt 4 — Projekt-YAML)
 
 projekt:
   name: "Kaffeerei Hamburg"
   template: starter
   sprachen: [de]
-  hinweis: >
-    Dieses Projekt nutzt das Starter-Template als Basis für eine
-    Landing-Page / Showcase-Website. Der eigentliche Shop läuft auf
-    Shopify. Diese Website: Marke, Story, Sortiment → Weiterleitung zum Shop.
+  erstellungsdatum: "2026-03-02"
 
 auftraggeber:
   name: "Kaffeerei GmbH"
   branche: "Specialty Coffee / D2C"
+  groesse: "Kleinstbetrieb"
   beschreibung: >
     Kleine Hamburger Kaffeerösterei, gegründet 2021.
     Rösten wöchentlich frisch, verkaufen hauptsächlich über eigenen Webshop.
@@ -21,25 +20,31 @@ auftraggeber:
 ziel:
   primaer: "Shop-Traffic erhöhen, Markenidentität stärken"
   sekundaer: "Newsletter-Aufbau, Gastronomieanfragen"
-  cta: "Jetzt Kaffee entdecken"
-  cta_ziel: "Shopify"
+  cta_text: "Jetzt Kaffee entdecken"
+  cta_ziel: "Shopify-Shop (externer Link auf die Sortimentsseite des Shops)"
   metriken:
     - "20% mehr Shop-Besucher über organische Suche"
     - "500 Newsletter-Abonnenten"
     - "5 B2B-Anfragen (Gastronomie) pro Monat"
+  traffic_quellen: [SEO, Social, Direkt]
 
 zielgruppe:
-  persona: >
-    Jonas, 33, arbeitet remote als Designer in Hamburg.
+  persona_name: "Jonas"
+  alter: "33"
+  beruf: "Designer, arbeitet remote in Hamburg"
+  situation: >
     Trinkt täglich 2-3 Tassen Kaffee, aber kein Kaffee-Snob.
     Kauft gerne bei lokalen Unternehmen, wenn Qualität stimmt.
     Entscheidet oft impulsiv — sieht etwas, findet es schön, kauft.
     Bestellt 1-2x pro Monat Kaffee online.
   groesstes_problem: "Guter Kaffee von lokalen Röstereien ist schwer zu finden"
+  groesster_wunsch: "Kaffee, bei dem er weiß, woher er kommt — und der jeden Morgen gleich gut schmeckt"
   einwaende:
     - "Ist Specialty Coffee wirklich besser oder nur teurer?"
     - "Was wenn mir der Geschmack nicht gefällt?"
     - "Lohnt sich die monatliche Bestellung?"
+  nicht_zielgruppe: "Schnäppchenjäger, die Kaffee nach Kilopreis kaufen"
+  bewusstseinsstufe: problem-bewusst
   entscheidungsfaktor: "Geschichte hinter dem Produkt, visuelles Erlebnis, Geschmacksprofil klar erklärt"
 
 marke:
@@ -48,29 +53,109 @@ marke:
     Wir kennen die Bauern beim Namen. Jede Röstung hat eine Story.
     Transparenz von der Farm bis zur Tasse.
   adjektive: [authentisch, handwerklich, lokal, transparent, sinnlich]
-  tabu: [massenmarkt, austauschbar, überteuert wirkend, hipster-arrogant]
+  tabu_adjektive: [massenmarkt, austauschbar, überteuert wirkend, hipster-arrogant]
+  tonalitaet: >
+    Leidenschaftlich, aber nicht überheblich.
+    Erzählerisch — jede Röstung hat eine Geschichte.
+    Einladend, nicht exklusiv. Kaffee für alle, die es ernst nehmen.
+  stimmt_nicht_wenn: "„Nur echte Kenner schmecken die Noten von Bergamotte und Kakaonibs heraus.“"
   referenzen:
     - "Five Elephant Berlin — Klarheit im Branding"
     - "Tor Coffee Hamburg — lokale Wurzeln"
     - "Kopffüßler — schöne Produktseiten"
+  misstrauens_signale:
+    - "Stockfotos von Kaffeebohnen"
+    - "Herkunft nur als Land, ohne Farm oder Röstdatum"
+    - "Dauer-Rabatt-Banner"
 
 inhalt:
   seiten:
     - route: "/"
+      zweck: "Marke erlebbar machen, in den Shop führen"
       headline: "Hamburger Kaffee. Frisch geröstet. Mit Geschichte."
       cta: "Jetzt entdecken"
     - route: "/roesterei/"
+      zweck: "Handwerk zeigen"
       headline: "Wie wir rösten"
     - route: "/herkunft/"
+      zweck: "Transparenz, Einwand „nur teurer“ entkräften"
       headline: "Von der Farm bis zur Tasse"
     - route: "/sortiment/"
+      zweck: "Produkt-Showcase, CTA → Shopify"
       headline: "Unsere aktuellen Röstungen"
-      hinweis: "Produkt-Showcase, CTA → Shopify"
     - route: "/gastronomie/"
+      zweck: "Sekundäre Conversion: B2B-Anfragen"
       headline: "Kaffee für dein Restaurant"
     - route: "/contact/"
+      zweck: "Kontakt, Gastronomieanfragen"
       headline: "Schreib uns"
+  vorhanden:
+    - "Produktbilder (Optimierung nötig)"
+    - "Shopify-Shop mit Sortiment"
+  fehlend:
+    - "Fotos aus der Rösterei"
+    - "Herkunftsgeschichten der Farmen"
   sprachen: [de]
+
+technisch:
+  custom_domain: "Hauptdomain für die Markenseite, Shop auf shop.-Subdomain"
+  analytics: "Cookielos; Shop-Traffic über UTM-Parameter in Shopify messen"
+  formulare:
+    - "Kontaktformular (Gastronomie) → E-Mail; deliverContactMessage() muss angebunden werden"
+    - "Newsletter-Anmeldung → Newsletter-Anbieter"
+  integrationen: ["Shopify (nur Links, kein Produktsync)", "Newsletter-Anbieter (offen)"]
+  besonderheiten:
+    - "Starter-Template als Landing-Page / Showcase-Website; der eigentliche Shop läuft auf Shopify. Diese Website: Marke, Story, Sortiment → Weiterleitung zum Shop."
+    - "Nur Deutsch: Default-Locale auf de umstellen und en-Seiten entfernen (bewusste Abweichung vom Template)"
+    - "Newsletter-Formular eines Drittanbieters braucht CSP-Erweiterung (form-action / connect-src)"
+  zeitrahmen: "Go-live vor dem Weihnachtsgeschäft (Anfang November)"
+  pflege_budget: "Gering — neue Röstungen pflegt das Team selbst"
+
+wettbewerber:
+  - name: "Five Elephant"
+    url: "https://www.five-elephant.de"
+    typ: direkt
+    staerken:
+      - "Sehr klares Branding"
+      - "Transparenz über Herkunft"
+    schwaechen:
+      - "Etwas kalt/distanziert"
+    differenzierungspotenzial: "Wärmer und erzählerischer, lokal in Hamburg verankert"
+  - name: "Lokale Hamburger Röstereien"
+    url: ""
+    typ: direkt
+    staerken:
+      - "Lokale Bekanntheit, Café vor Ort"
+    schwaechen:
+      - "Oft schlechte Online-Präsenz"
+      - "Keine starke Marke"
+    differenzierungspotenzial: "Starke Marke und Herkunftsgeschichten online"
+
+inspiration:
+  - website: "Kopffüßler"
+    element: "Schöne Produktseiten"
+    adaptation: "Sortimentsseite mit Geschmacksprofil und Herkunft pro Röstung"
+  - website: "Tor Coffee Hamburg"
+    element: "Lokale Wurzeln sichtbar"
+    adaptation: "Hamburg-Bezug in Bildsprache und Headlines"
+
+annahmen:
+  - frage: "F22 — Shopify-Integration"
+    aussage: "Astro-Seite verlinkt auf Shopify, kein Produktsync nötig"
+    basis: "Aussage des Kunden im Interview"
+    konfidenz: hoch
+    validiert: true
+    validierungskommentar: "Mit Kunde bestätigt"
+  - frage: "F18 — Produktbilder"
+    aussage: "Vorhanden, aber müssen optimiert werden"
+    basis: "Bilder stammen aus dem Shopify-Shop"
+    konfidenz: mittel
+    validiert: false
+    validierungskommentar: "Bilder liefern lassen"
+
+# projektziele_review: wird in Phase 6 ausgefüllt
+
+# --- Vorgriff auf spätere Phasen (Schema: ../phases/02-creative-direction.md, ../phases/03-architecture-and-content.md) ---
 
 creative_direction:
   positioning_statement: >
@@ -95,29 +180,11 @@ creative_direction:
       Lato: modern und lesbar für Produktbeschreibungen und Texte.
       Kontrast erzeugt Spannung zwischen Tradition und Zeitgeist.
 
-  tonalitaet: >
-    Leidenschaftlich, aber nicht überheblich.
-    Erzählerisch — jede Röstung hat eine Geschichte.
-    Einladend, nicht exklusiv. Kaffee für alle, die es ernst nehmen.
-
   bildsprache: >
     Viel Textur: Kaffeebohnen, Holz, Keramik, Hände beim Rösten.
     Warme Lichtstimmung, Golden Hour.
     Menschen die Kaffee genießen — authentisch, nicht gestellt.
     Kein weißer Studio-Look. Keine Stockfotos.
-
-wettbewerber:
-  - name: "Five Elephant"
-    url: "https://www.five-elephant.de"
-    staerken:
-      - "Sehr klares Branding"
-      - "Transparenz über Herkunft"
-    schwaechen:
-      - "Etwas kalt/distanziert"
-  - name: "Lokale Hamburger Röstereien"
-    schwaechen:
-      - "Oft schlechte Online-Präsenz"
-      - "Keine starke Marke"
 
 seo:
   local:
@@ -127,13 +194,3 @@ seo:
       - "Specialty Coffee Hamburg"
       - "Kaffee online kaufen Hamburg"
       - "Kaffeebohnen frisch geröstet Hamburg"
-
-annahmen:
-  - frage: "Shopify-Integration"
-    annahme: "Astro-Seite verlinkt auf Shopify, kein Produktsync nötig"
-    konfidenz: hoch
-    validierung: "Mit Kunde bestätigt"
-  - frage: "Produktbilder"
-    annahme: "Vorhanden, aber müssen optimiert werden"
-    konfidenz: mittel
-    validierung: "Bilder liefern lassen"

@@ -85,7 +85,7 @@ Keine großflächige Neustrukturierung ohne URL-, Content- und Tracking-Mapping.
 
 ## 04 Rollen
 
-Nutze dieselben Rollen wie in `website-generator.md`, aber mit Update-Fokus:
+Nutze dieselben Rollen wie in `roles.md`, aber mit Update-Fokus:
 
 ```
 Update Lead               Umfang, Risiken, Priorisierung
@@ -580,12 +580,10 @@ knowledge/conversion.md     Reibung, Social Proof, Formulare
 knowledge/nano-banana.md    KI-Bildprompt-Patterns
 ```
 
-Für technische Umsetzung:
+Für Umsetzung und Prüfung:
 
 ```
-prompts/phases/03-website-architecture.md
-prompts/phases/04-implementation.md
-prompts/phases/06-quality-review.md
-prompts/07-components.md
-prompts/08-quality.md
+phases/03-architecture-and-content.md  IA, Komponentenplan, SEO-/i18n-Architektur, Copy
+phases/04-implementation.md            Astro-Patterns, Komponentenstandard, Checks
+phases/06-quality-review.md            Reflection, Red Team, Quality Gates, Scoring
 ```

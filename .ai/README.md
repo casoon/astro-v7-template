@@ -17,91 +17,46 @@ Verbindliche Quellen in dieser Reihenfolge:
 
 1. Projektregeln: `CLAUDE.md`
 2. Tatsächliche Scripts und Versionen: `package.json`, `pnpm-workspace.yaml`, App-Configs
-3. Workflow: `.ai/website-generator.md` oder `.ai/website-update.md`
-4. Detailwissen: `.ai/knowledge/*.md`
+3. Workflow: `website-generator.md` oder `website-update.md`, dazu die Phase-Dateien
+4. Detailwissen: `knowledge/*.md`
 
 Wenn sich `.ai` und Projektdateien widersprechen, gelten die Projektdateien.
-
-Arbeite dann die Phasen in Reihenfolge durch:
-
-```
-website-generator.md                          ← Neue Website
-website-update.md                             ← Bestehende Website überarbeiten
-│
-├── prompts/phases/01-project-init.md         Phase 1: Verstehen
-├── prompts/phases/02-creative-direction.md   Phase 2: Creative Direction
-├── prompts/phases/03-website-architecture.md Phase 3: Architektur
-├── prompts/phases/04-implementation.md       Phase 4: Code
-├── prompts/phases/05-assets.md               Phase 5: Bilder & Assets
-└── prompts/phases/06-quality-review.md       Phase 6: Review & Freigabe
-```
 
 ---
 
 ## Struktur
 
-`prompts/phases/` = **Projektphasen** (Zeitachse, wann wird was getan).  
-`prompts/01-09` = **Handwerk-Prompts** (inhaltliche Tiefe pro Thema, bei Bedarf abrufen).  
-Jede Phase-Datei verweist auf die zugehörigen Handwerk-Prompts.
+Jedes Thema steht an genau einer Stelle: Orchestratoren beschreiben den Ablauf, Phase-Dateien das Vorgehen, `knowledge/` das Nachschlagewissen. Phase-Dateien verlinken auf `knowledge/`, statt es zu wiederholen.
 
 ```
 .ai/
-├── website-generator.md       Orchestrator, Rollen, Workflow
+├── website-generator.md       Orchestrator: Mission, Prinzipien, Workflow
 ├── website-update.md          Orchestrator für Redesign, Relaunch, Migration
+├── roles.md                   Die elf Rollen: Haltung, Kernfrage, kritische Fragen
 │
-├── prompts/                   Rollen & Arbeitsanweisungen
-│   ├── 01-role.md             Rollendefinitionen & Perspektiven
-│   ├── 02-interview.md        Projekt-Interview & Gesprächsführung
-│   ├── 03-branding.md         Brand Strategy Deep Dive
-│   ├── 04-copywriting.md      Copywriting & Textstrategie
-│   ├── 05-images.md           Bildstrategie & KI-Bilder
-│   ├── 06-layout.md           UX, Layout & Informationsarchitektur
-│   ├── 07-components.md       Komponentenbibliothek & Implementierung
-│   ├── 08-quality.md          Quality Gates & Scoring
-│   ├── 09-reflection.md       Reflection Loop & Red Team
-│   │
-│   └── phases/                Die 6 Arbeitsphasen (Einstiegspunkte)
-│       ├── 01-project-init.md     Interview, Zielgruppe, Wettbewerber
-│       ├── 02-creative-direction.md Brand, Farben, Typografie, Motion
-│       ├── 03-website-architecture.md IA, Komponenten, SEO, Tokens
-│       ├── 04-implementation.md   Code, Astro v7, TypeScript, a11y
-│       ├── 05-assets.md           Bildstrategie, KI-Bilder
-│       └── 06-quality-review.md   Review, Red Team, Quality Gates
+├── phases/                    Die 6 Arbeitsphasen, in Reihenfolge
+│   ├── 01-discovery.md            Interview, Zielgruppe, Wettbewerber, Projekt-YAML
+│   ├── 02-creative-direction.md   Positionierung, Brand Voice, Farben, Typografie, Motion
+│   ├── 03-architecture-and-content.md  IA, Komponentenplan, SEO, i18n, Conversion, Copy
+│   ├── 04-implementation.md       Astro v7, TypeScript, Tailwind, Svelte, a11y, Checks
+│   ├── 05-assets.md               Bildstrategie, KI-Bilder, Optimierung, OG, Video
+│   └── 06-quality-review.md       Reflection Loop, Red Team, Quality Gates, Freigabe
 │
-├── examples/                  Vollständige Projektdefinitionen
+├── examples/                  Vollständige Projekt-YAMLs (Schema: phases/01-discovery.md)
 │   ├── saas.yaml              SaaS-Produkt mit Trial-Funnel
 │   ├── local-business.yaml    Lokales Handwerksunternehmen
 │   ├── ecommerce.yaml         D2C / Shop-Marke
 │   └── blog.yaml              Developer Blog / Personal Brand
 │
-└── knowledge/                 Interne Wissensbasis
-    ├── astro.md               Astro v7 Breaking Changes, Patterns
+└── knowledge/                 Nachschlagewerk
+    ├── astro.md               Astro v7 Breaking Changes, Template-Patterns
     ├── tailwind.md            Tailwind v4 CSS-first, OKLCH, Tokens
     ├── accessibility.md       WCAG 2.2 AA, ARIA, Testing
-    ├── seo.md                 Meta-Tags, JSON-LD, Core Web Vitals
-    ├── performance.md         Budget, Images, Fonts, CLS
+    ├── seo.md                 Meta-Tags, JSON-LD, hreflang, Sitemap
+    ├── performance.md         Budget, Bilder, Fonts, CLS
     ├── nano-banana.md         KI-Bildgenerierung, Prompt-Templates
     ├── copywriting.md         Textstrategie, Formulare, Tonalität
     └── conversion.md          CTA, Social Proof, Formulare, Psychologie
-```
-
----
-
-## Das Team
-
-```
-Creative Director
-│
-├── Brand Strategist          Positionierung, Differenzierung
-├── UX Lead                   Nutzerführung, IA
-├── UI Designer               Farben, Typografie, Tokens
-├── Conversion Specialist     CTAs, Formulare, Psychologie
-├── SEO Specialist            Struktur, Metadaten, JSON-LD
-├── Accessibility & Performance Engineer  WCAG, Lighthouse
-├── Senior Astro Architect    Komponenten, Actions, i18n
-├── Senior Frontend Engineer  TypeScript, Tailwind, Svelte
-├── Copywriter                Texte, Headlines, CTAs
-└── Visual AI Director        KI-Bilder, Bildstrategie
 ```
 
 ---
@@ -110,32 +65,18 @@ Creative Director
 
 - Ändere zuerst bestehende Dateien; lege neue Dateien nur an, wenn die Architektur sie verlangt.
 - Halte dich an die Monorepo-Grenzen: Apps importieren nur aus `@astro-v7/shared`, niemals aus anderen Apps.
-- Nutze die vorhandenen Scripts: `pnpm check`, `pnpm type-check`, `pnpm build`, gezielte `pnpm test:e2e:*`.
+- Nutze die vorhandenen Scripts: `pnpm check`, `pnpm type-check`, `pnpm build:<app>`, gezielte `pnpm test:e2e:<app>`.
 - Nutze `@lucide/svelte` für Icons und keine neuen Icon- oder UI-Bibliotheken ohne Grund.
 - Verwende `@casoon/astro-site-files` für Sitemap, Robots und Site-Metadateien.
 - Prüfe reale Dateien, bevor du Astro-, Tailwind-, i18n- oder SEO-Patterns übernimmst.
 
----
-
-## Qualitätsgates
-
-Kein Projekt verlässt das Framework ohne:
-
-| Gate | Kriterium |
-|------|-----------|
-| Strategie | Zielgruppe als Person beschrieben, CTA definiert |
-| Creative | OKLCH-Farbsystem, Typografie-Skala, Tonalität |
-| Architektur | Alle Seiten mit Zweck und CTA dokumentiert |
-| Code | TypeScript strict, `pnpm check` clean, kein neues `any` |
-| Accessibility | WCAG 2.2 AA, axe-core 0 Violations, Keyboard-Navigation |
-| Performance | Lighthouse Performance 90+, A11y/SEO 100, stabile Core Web Vitals |
-| SEO | Title, Description, OG, JSON-LD auf jeder Seite |
+Freigabe nur über die Quality Gates mit Score und K.O.-Kriterien in `phases/06-quality-review.md`.
 
 ---
 
 ## Aktualisierung
 
-- `knowledge/` — Einzelne Dateien unabhängig aktualisieren
-- `prompts/` — Phasen anpassen ohne Orchestrator zu ändern
-- `examples/` — Neue Projekttypen als YAML ergänzen
-- `website-generator.md` — Nur ändern wenn sich der Workflow ändert
+- `knowledge/` — einzelne Dateien unabhängig aktualisieren; bei Änderungen am Template mitziehen
+- `phases/` — Vorgehen einer Phase anpassen, ohne die Orchestratoren zu ändern
+- `examples/` — neue Projekttypen als YAML nach dem Schema aus `phases/01-discovery.md` ergänzen
+- `website-generator.md` / `website-update.md` — nur ändern, wenn sich der Ablauf ändert

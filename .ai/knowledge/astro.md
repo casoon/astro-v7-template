@@ -42,67 +42,84 @@ Der Rust Compiler prüft unclosed HTML Tags. Alle non-void Elemente müssen gesc
 
 ## Content Collections
 
-```typescript
-// src/content.config.ts
-import { defineCollection, z } from 'astro/zod';
-import { glob } from 'astro/loaders';
+Im Repo nur im Blog: `apps/blog/src/content.config.ts`, Collection `blog`, ein Ordner pro Locale (`src/content/blog/en/<slug>.mdx`, `…/de/<slug>.mdx` → `entry.id` = `<locale>/<slug>`).
 
-const posts = defineCollection({
-  loader: glob({ pattern: '**/*.mdx', base: './src/content/posts' }),
+```typescript
+// apps/blog/src/content.config.ts (gekürzt)
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { defineCollection } from 'astro:content';
+
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
   schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    publishDate: z.coerce.date(),
+    title: z.string().min(1).max(100),
+    description: z.string().min(10).max(160),
+    date: z.coerce.date(),
+    lastmod: z.coerce.date().optional(),
     draft: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
+    // … author, readTime, articleType, series, seriesOrder
   }),
 });
 
-export const collections = { posts };
+export const collections = { blog };
 ```
 
 ```astro
 ---
-import { getCollection, getEntry, render } from 'astro:content';
+import { render } from 'astro:content';
+import { getBlogPosts, getPostSlug } from '../utils/blog-posts';
 
-// Alle Posts (ohne Drafts)
-const posts = await getCollection('posts', ({ data }) => !data.draft);
-
-// Einzelner Post
-const entry = await getEntry('posts', Astro.params.id);
+// Posts einer Locale, ohne Drafts, nach `date` absteigend
+const posts = await getBlogPosts(locale);
+const slug = getPostSlug(posts[0]);   // id ohne Locale-Präfix
 
 // Rendern (v7: render() nicht entry.render())
-const { Content, headings } = await render(entry);
+const { Content, headings } = await render(posts[0]);
 ---
 <Content />
 ```
 
+Nicht direkt `getCollection('blog')` filtern: `getBlogPostStaticPaths()` prüft zusätzlich, dass jeder Post in allen Locales existiert, und bricht sonst den Build ab.
+
 ## Astro Actions
 
+Im Starter: `apps/starter/src/actions/contact.ts`, exportiert über `src/actions/index.ts` (`export const server = { submitContactForm }`).
+
 ```typescript
-// src/actions/contact.ts
-import { defineAction } from 'astro:actions';
+// apps/starter/src/actions/contact.ts (gekürzt)
 import { z } from 'astro/zod';
+import { defineAction } from 'astro:actions';
+
+const contactMessageSchema = z.object({
+  name: z.string().min(1, { error: 'Name is required' }).max(100),
+  email: z.email('Invalid email format'),   // Zod v4
+  subject: z.string().min(1, { error: 'Subject is required' }).max(200),
+  message: z.string().min(1, { error: 'Message is required' }).max(5000),
+});
 
 export const submitContactForm = defineAction({
   accept: 'form',
-  input: z.object({
-    name: z.string().min(2),
-    email: z.email(),        // Zod v4
-    message: z.string().min(10),
+  input: contactMessageSchema.extend({
+    website: z.string().max(200).optional(),   // Honeypot
   }),
-  handler: async (input, context) => {
-    // Server-side
-    return { success: true };
+  handler: async ({ website, ...message }) => {
+    if (website) return { delivered: true };
+    // Stub: gibt false zurück → Seite zeigt Demo-Hinweis. Hier den Mail-Provider anbinden.
+    return { delivered: await deliverContactMessage(message) };
   },
 });
 ```
 
 ```astro
 ---
-import { actions } from 'astro:actions';
+// Kontaktseiten: prerender = false (der POST braucht das Action-Ergebnis)
+import { actions, isInputError } from 'astro:actions';
 const result = Astro.getActionResult(actions.submitContactForm);
+const inputError = result?.error && isInputError(result.error) ? result.error.fields : undefined;
 ---
+{result && !result.error && <p>{result.data.delivered ? tr('contact.success') : tr('contact.demoNotice')}</p>}
 <form method="POST" action={actions.submitContactForm}>
   <!-- ... -->
 </form>
@@ -110,8 +127,9 @@ const result = Astro.getActionResult(actions.submitContactForm);
 
 ## i18n
 
+Konfiguration zentral in `baseAstroConfig` (`shared/src/config/astro.ts`):
+
 ```typescript
-// astro.config.ts
 i18n: {
   defaultLocale: 'en',
   locales: ['en', 'de'],
@@ -121,13 +139,20 @@ i18n: {
 }
 ```
 
+Übersetzungen pro App in `src/i18n/`: `en.ts` definiert die Keys, `de.ts` nutzt `satisfies Record<keyof typeof en, string>`. Fehlende oder falsch geschriebene Keys lassen `astro check` scheitern.
+
 ```typescript
-// src/i18n/index.ts
-export function useTranslations(locale: string) {
-  const translations = locale === 'en' ? en : de;
-  return (key: NestedKeyOf<typeof translations>) => get(translations, key);
-}
+// apps/*/src/i18n/index.ts
+import { createTranslator } from '@astro-v7/shared/utils/i18n';
+import de from './de.js';
+import en from './en.js';
+
+export const t = createTranslator<keyof typeof en>({ en, de });
+
+// Verwendung: const tr = t(locale); tr('contact.title')
 ```
+
+Pfad-Helfer aus `@astro-v7/shared/utils/i18n`: `localePath()`, `switchLocalePath()`, `getLocaleFromPath()`. Gleicher Slug in allen Locales (`/contact/` ↔ `/de/contact/`), keine lokalisierten Slugs.
 
 ## Sätteri Markdown
 
@@ -138,6 +163,8 @@ Neuer Default-Prozessor in v7. Built-in:
 Beide Plugins nicht mehr installieren — sie verursachen Doppelverarbeitung.
 
 ## ClientRouter (View Transitions)
+
+Im Template nicht eingebunden (`theme-init.js` hört aber bereits auf `astro:after-swap`).
 
 ```astro
 ---
@@ -169,14 +196,16 @@ z.string().url()
 
 ## site-files
 
-```typescript
-// Ersetzt @casoon/astro-sitemap + @casoon/astro-crawler-policy
-import casoonSiteFiles from '@casoon/astro-site-files';
+Sitemap, robots.txt, security.txt, humans.txt, llms.txt über `@casoon/astro-site-files` (ersetzt `@casoon/astro-sitemap` + `@casoon/astro-crawler-policy`), Optionen über `sitemapOptions()` / `securityTxt()` aus `shared/src/config/astro.ts`. Beispiel: [`seo.md`](seo.md#sitemap).
 
-export default defineConfig({
-  integrations: [casoonSiteFiles()],
-});
-```
+## CSP & Scripts
+
+CSP unter `security.csp` in `shared/src/config/astro.ts` (ein Top-Level-`csp` wird still ignoriert). Scripts per SHA-256-Hash oder `'self'`, `font-src`/`img-src`/`connect-src` nur `'self'` (+ `data:` bei Bildern). Externe Ressourcen brauchen eine Direktive in der `astro.config.mjs` der App.
+
+- Keine ausführbaren Inline-Scripts im `<head>`: Astro setzt das CSP-`<meta>` dahinter, sie liefen ungeschützt — stattdessen Datei in `public/` (Muster: `theme-init.js`).
+- `is:inline`- und `define:vars`-Scripts werden nicht gehasht und im `<body>` blockiert. Gebündelte `<script>`-Tags oder Svelte-Islands verwenden.
+- Inline-Event-Handler (`onclick="…"`) werden ebenfalls blockiert.
+- `e2e/*/csp.spec.ts` schlägt bei jeder Verletzung fehl.
 
 ## Icons
 

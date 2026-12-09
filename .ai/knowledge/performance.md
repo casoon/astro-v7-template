@@ -46,10 +46,12 @@ Priorität: `client:idle` > `client:visible` >> `client:load`
 
 ### Astro Image Component
 
+Der Image-Service ist `noop` (`image.service` in `shared/src/config/astro.ts`; Cloudflare Workers hat kein Sharp). `<Image>` / `<Picture>` setzen `width`/`height`, `loading`, `fetchpriority` und hashen Dateien aus `src/assets/` — sie **konvertieren, skalieren und komprimieren nicht**. `format`, `quality`, `formats` und `widths` wirken nicht. Bilder fertig optimiert (WebP, Zielgrößen) ins Repo legen; mehrere Breiten als eigene Dateien erzeugen und per `srcset` einbinden.
+
 ```astro
 ---
 import { Image, Picture } from 'astro:assets';
-import heroImg from '../assets/hero.jpg';
+import heroImg from '../assets/hero.webp';   // vorher konvertiert
 ---
 
 <!-- Statisches Bild: Image -->
@@ -58,18 +60,17 @@ import heroImg from '../assets/hero.jpg';
   alt="Beschreibender Alt-Text"
   width={1200}
   height={630}
-  format="webp"
-  quality={85}
   loading="eager"      <!-- hero: eager -->
   fetchpriority="high" <!-- LCP-Bild: high -->
 />
 
-<!-- Responsives Bild mit mehreren Formaten: Picture -->
-<Picture
-  src={heroImg}
-  formats={['avif', 'webp']}
-  widths={[400, 800, 1200]}
+<!-- Responsiv: Breiten vorab als Dateien erzeugen (noop-Service skaliert nicht) -->
+<img
+  src="/images/hero-1200.webp"
+  srcset="/images/hero-400.webp 400w, /images/hero-800.webp 800w, /images/hero-1200.webp 1200w"
   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 1200px"
+  width="1200"
+  height="630"
   alt="..."
   loading="lazy"
 />
@@ -101,19 +102,25 @@ done
 
 ## Fonts
 
-### Variable Fonts bevorzugen
+### Self-hosted über Fontsource
 
-```html
-<!-- Variable Font: eine Datei, alle Gewichte -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
-  rel="stylesheet"
-/>
+Keine Google Fonts / externen Font-CDNs: Die CSP erlaubt nur `font-src 'self'`. Schriften kommen über `@fontsource/*` und werden in `apps/*/src/styles/app.css` importiert — nur benötigte Gewichte und Subsets:
+
+```css
+/* apps/blog/src/styles/app.css */
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/latin-700.css";
+@import "@fontsource/lora/latin-400.css";
+@import "@fontsource/lora/latin-700.css";
+@import "@fontsource/fira-code/latin-400.css";
 ```
 
+Variable Fonts (`@fontsource-variable/*`) sind eine Option, wenn viele Gewichte gebraucht werden. Ein externes Font-CDN bräuchte CSP-Erweiterung, Datenschutzklärung und `preconnect`.
+
 ### Font Display Swap
+
+Fontsource liefert `font-display: swap` bereits mit. Bei eigenen `@font-face`-Regeln:
 
 ```css
 @font-face {
@@ -125,15 +132,7 @@ done
 
 ### Preload kritische Fonts
 
-```html
-<link
-  rel="preload"
-  href="/fonts/inter-variable.woff2"
-  as="font"
-  type="font/woff2"
-  crossorigin
-/>
-```
+Fontsource-Dateien landen gehasht unter `/_astro/` — ein Preload braucht die gebaute URL (z.B. per `import interUrl from '@fontsource/inter/files/inter-latin-700-normal.woff2?url'`). Nur für die eine Schrift über dem Fold, sonst weglassen.
 
 ## JavaScript Minimierung
 
@@ -180,14 +179,7 @@ Grundregel: Kein JS ohne konkreten Interaktions-Bedarf.
 
 ## Critical CSS
 
-Astro rendert CSS inline für kritischen Pfad automatisch. Hilfe geben:
-
-```astro
-<!-- Kritisches CSS im Head (Astro macht das per Default) -->
-<style is:global>
-  /* Above-the-fold Styles — Astro inlined diese automatisch */
-</style>
-```
+`build.inlineStylesheets: 'auto'` (in `baseAstroConfig`): Astro inlined kleine Stylesheets ins HTML, größere bleiben gehashte Dateien unter `/_astro/`. Inline-`<style>` sind per CSP-Hash erlaubt.
 
 ## Layout Shift (CLS) vermeiden
 
@@ -207,28 +199,25 @@ Astro rendert CSS inline für kritischen Pfad automatisch. Hilfe geben:
 
 ## Prefetch & Preload
 
+Prefetch ist global aktiv (`prefetch: { prefetchAll: true, defaultStrategy: 'viewport' }` in `baseAstroConfig`) — keine manuellen `<link rel="prefetch">` für interne Links. Einzelne Links abweichend: `data-astro-prefetch="hover"` bzw. `"false"`.
+
 ```astro
-<!-- Link Prefetch für wahrscheinliche Navigation -->
-<link rel="prefetch" href="/contact/" />
-
-<!-- Preload für kritische Ressourcen -->
+<!-- Preload für das LCP-Bild -->
 <link rel="preload" as="image" href="/hero.webp" />
-<link rel="preload" as="font" href="/fonts/inter.woff2" type="font/woff2" crossorigin />
-
-<!-- DNS Prefetch für externe Domains -->
-<link rel="dns-prefetch" href="https://fonts.googleapis.com" />
 ```
 
 ## Caching Headers (Cloudflare)
 
-```typescript
-// Statische Assets: lang cachen
+Gesetzt in `apps/*/public/_headers` (erste passende Regel gewinnt):
+
+```
+# Statische Assets (/_astro/*, /og/*, Bilder, /fonts/*): lang cachen
 Cache-Control: public, max-age=31536000, immutable
 
-// HTML: kurz cachen, validieren
-Cache-Control: public, max-age=3600, must-revalidate
+# HTML: Browser revalidiert immer, Cloudflare-Edge cached 1 h
+Cache-Control: no-cache, s-maxage=3600
 
-// API: kein Cache
+# API: kein Cache
 Cache-Control: no-store
 ```
 
@@ -242,7 +231,7 @@ pnpm preview
 
 # Bundle-Analyse
 pnpm build
-# → dist/_astro/ → Dateigrößen prüfen
+# → dist/client/_astro/ → Dateigrößen prüfen
 ```
 
 ## Häufige Performance-Fallen
@@ -256,9 +245,10 @@ pnpm build
 
 ❌ Render-blocking JS im <head>
    → Astro macht das richtig by default, nicht überschreiben
+     (einzige Ausnahme: public/theme-init.js läuft bewusst synchron gegen Theme-Flackern)
 
-❌ Google Fonts ohne preconnect
-   → Immer preconnect vor dem stylesheet link
+❌ Google Fonts / externe Font-CDNs
+   → Self-hosted über @fontsource (CSP: font-src 'self')
 
 ❌ Unoptimierte SVGs
    → SVGs mit SVGO optimieren, oder einfaches inline SVG

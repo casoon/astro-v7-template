@@ -1,13 +1,16 @@
 # Beispiel-Projektdefinition: Lokales Unternehmen
+# Schema: ../phases/01-discovery.md (Schritt 4 — Projekt-YAML)
 
 projekt:
   name: "Sanitär Hoffmann Hamburg"
   template: starter
   sprachen: [de]
+  erstellungsdatum: "2026-03-02"
 
 auftraggeber:
   name: "Sanitär Hoffmann GmbH"
   branche: "Sanitär & Heizung / Handwerk"
+  groesse: "Kleinstbetrieb"
   beschreibung: >
     Traditionshandwerksbetrieb in Hamburg-Altona. Gegründet 1987.
     Spezialisiert auf Badsanierung, Heizungsmodernisierung und Notfallservice.
@@ -15,25 +18,32 @@ auftraggeber:
 
 ziel:
   primaer: "Lokale Anfragen generieren (Kontaktformular + Telefon)"
-  cta: "Kostenlosen Kostenvoranschlag anfordern"
+  cta_text: "Kostenlosen Kostenvoranschlag anfordern"
+  cta_ziel: "Kontaktformular /contact/; Anfrage geht per E-Mail ans Büro, Rückruf innerhalb von 24 Stunden"
   metriken:
     - "5-10 qualifizierte Anfragen pro Monat"
     - "Erscheinen in Google Maps / Local Pack"
     - "Branded Suchanfragen steigen"
+  traffic_quellen: [SEO, Empfehlungen, Direkt]
 
 zielgruppe:
-  persona: >
-    Petra, 52, Eigenheimbesitzerin in Hamburg-Altona.
+  persona_name: "Petra"
+  alter: "52"
+  beruf: "Sachbearbeiterin, Eigenheimbesitzerin in Hamburg-Altona"
+  situation: >
     Ihr Bad ist 25 Jahre alt, die Heizung macht Probleme.
     Sie sucht einen zuverlässigen lokalen Handwerker — keine große Kette.
     Hat schlechte Erfahrungen mit unzuverlässigen Firmen gemacht.
     Entscheidung oft abends am Smartphone nach einer Recherchephase von 1-2 Wochen.
   groesstes_problem: "Zuverlässigen, lokalen Handwerker finden, dem man vertrauen kann"
+  groesster_wunsch: "Ein Betrieb, der pünktlich kommt, vorher einen festen Preis nennt und sauber arbeitet"
   einwaende:
     - "Kommt der auch wirklich zuverlässig zum Termin?"
     - "Ist der Preis fair oder werde ich abgezockt?"
     - "Sind die wirklich aus Hamburg oder kommen die von weit her?"
     - "Was wenn Probleme auftauchen — wer haftet?"
+  nicht_zielgruppe: "Großprojekte von Bauträgern und Hausverwaltungen außerhalb Hamburgs; reine Preisvergleicher"
+  bewusstseinsstufe: loesungs-bewusst
   entscheidungsfaktor: "Lokale Empfehlungen, echte Bewertungen, transparente Kommunikation"
 
 marke:
@@ -42,29 +52,42 @@ marke:
     Seit 1987 in Hamburg-Altona. Wir kennen die alten Wasserleitungen in
     dieser Stadt. Festpreise, keine Überraschungen.
   adjektive: [zuverlässig, lokal, ehrlich, kompetent, persönlich]
-  tabu: [anonym, billig, Kette, unpersönlich, kompliziert]
+  tabu_adjektive: [anonym, billig, Kette, unpersönlich, kompliziert]
+  tonalitaet: >
+    Direkt und bodenständig. Kein Marketing-Speak.
+    So wie Familie Hoffmann auch persönlich reden würde.
+    "Wir kommen. Wir machen es richtig. Fertig."
+  stimmt_nicht_wenn: "„Ihr kompetenter Partner für ganzheitliche Haustechnik-Lösungen.“"
   referenzen:
     - "Alte Handwerksbetriebe mit modernem Web-Auftritt"
     - "Warmes Erscheinungsbild, das zu echten Menschen passt"
+  misstrauens_signale:
+    - "Keine Adresse oder nur Postfach"
+    - "Stockfotos von Handwerkern statt echtem Team"
+    - "Lockpreise ohne Hinweis auf Anfahrt und Material"
 
 inhalt:
   seiten:
     - route: "/"
+      zweck: "Vertrauen aufbauen, zum Kostenvoranschlag führen"
       headline: "Ihr zuverlässiger Sanitärbetrieb in Hamburg-Altona seit 1987"
       cta: "Kostenlosen Kostenvoranschlag anfordern"
     - route: "/leistungen/"
+      zweck: "Überblick über alle Leistungen"
       headline: "Unsere Leistungen"
       unterseiten:
-        - "/leistungen/badsanierung"
-        - "/leistungen/heizung"
-        - "/leistungen/notfallservice"
+        - "/leistungen/badsanierung/"
+        - "/leistungen/heizung/"
+        - "/leistungen/notfallservice/"
     - route: "/ueber-uns/"
+      zweck: "Familienbetrieb und Team zeigen"
       headline: "Familie Hoffmann — Ihr Handwerker im Viertel"
     - route: "/kundenstimmen/"
+      zweck: "Social Proof, Einwände entkräften"
       headline: "Was unsere Kunden sagen"
     - route: "/contact/"
+      zweck: "Primäre Conversion"
       headline: "Kostenloser Kostenvoranschlag"
-  sprachen: [de]
   vorhanden:
     - "Logo (veraltet, Überarbeitung nötig)"
     - "12 Google-Bewertungen (4.8 Sterne)"
@@ -72,6 +95,64 @@ inhalt:
     - "Team-Fotos (dringend)"
     - "Vorher/Nachher Fotos von Projekten"
     - "Hero-Bild"
+  sprachen: [de]
+
+technisch:
+  custom_domain: "Bestehende Domain des Betriebs übernehmen"
+  analytics: "Cookielos; Web-Vitals des Templates, kein externes Tracking"
+  formulare:
+    - "Kontaktformular (Name, E-Mail, Telefon, Anliegen) → E-Mail ans Büro; deliverContactMessage() muss angebunden werden"
+  integrationen: ["Google Business Profile (Link, Bewertungen)"]
+  besonderheiten:
+    - "Nur Deutsch: Default-Locale auf de umstellen und en-Seiten entfernen (bewusste Abweichung vom Template)"
+    - "Telefonnummer als tel:-Link prominent, Notfallservice-Nummer im Header"
+  zeitrahmen: "Go-live vor Beginn der Heizsaison (Ende September)"
+  pflege_budget: "Gering — Texte und Bewertungen pflegt das Büro, Technik-Updates 1x pro Quartal"
+
+wettbewerber:
+  - name: "Klempner-Portal.de"
+    url: ""
+    typ: indirekt
+    staerken:
+      - "Große Reichweite in der Suche"
+    schwaechen:
+      - "Anonym, kein lokales Vertrauen"
+      - "Hohe Konkurrenz, Preiskampf"
+    differenzierungspotenzial: "Echte Menschen und feste Ansprechperson statt Vermittlung"
+
+  - name: "Grosse Handwerksketten (HAPEKO etc.)"
+    url: ""
+    typ: direkt
+    staerken:
+      - "Bekannte Marke, breites Leistungsangebot"
+    schwaechen:
+      - "Unpersönlich"
+      - "Lange Wartezeiten"
+      - "Unterauftragnehmer"
+    differenzierungspotenzial: "Familienbetrieb aus dem Viertel, eigene Monteure, Festpreise"
+
+inspiration:
+  - website: "Alte Handwerksbetriebe mit modernem Web-Auftritt"
+    element: "Echte Teamfotos und Firmengeschichte auf der Startseite"
+    adaptation: "Familie Hoffmann und Gründungsjahr 1987 direkt im Hero"
+
+annahmen:
+  - frage: "F18 — Team-Fotos"
+    aussage: "Müssen noch fotografiert werden. Fotoshooting einplanen."
+    basis: "Keine Fotos unter den gelieferten Materialien"
+    konfidenz: hoch
+    validiert: false
+    validierungskommentar: "Mit Kunde besprechen"
+  - frage: "Pricing-Strategie"
+    aussage: "Kostenvoranschlag kostenlos, Preise nicht öffentlich"
+    basis: "Bisheriges Vorgehen im Empfehlungsgeschäft"
+    konfidenz: mittel
+    validiert: false
+    validierungskommentar: "Klären ob Stundenpreise kommuniziert werden sollen"
+
+# projektziele_review: wird in Phase 6 ausgefüllt
+
+# --- Vorgriff auf spätere Phasen (Schema: ../phases/02-creative-direction.md, ../phases/03-architecture-and-content.md) ---
 
 creative_direction:
   positioning_statement: >
@@ -96,11 +177,6 @@ creative_direction:
       Source Sans 3 für saubere Lesbarkeit in Bodytexten.
       Kombination: solide, menschlich, nicht steif.
 
-  tonalitaet: >
-    Direkt und bodenständig. Kein Marketing-Speak.
-    So wie Familie Hoffmann auch persönlich reden würde.
-    "Wir kommen. Wir machen es richtig. Fertig."
-
 seo:
   local:
     city: "Hamburg"
@@ -108,26 +184,3 @@ seo:
     service_area: ["Altona", "Ottensen", "Bahrenfeld", "Eimsbüttel", "Blankenese"]
     google_business: true
     json_ld_type: "Plumber"
-
-wettbewerber:
-  - name: "Klempner-Portal.de"
-    beschreibung: "Aggregator-Plattform"
-    schwaechen:
-      - "Anonym, kein lokales Vertrauen"
-      - "Hohe Konkurrenz, Preiskampf"
-
-  - name: "Grosse Handwerksketten (HAPEKO etc.)"
-    schwaechen:
-      - "Unpersönlich"
-      - "Lange Wartezeiten"
-      - "Unterauftragnehmer"
-
-annahmen:
-  - frage: "Team-Fotos"
-    annahme: "Müssen noch fotografiert werden. Fotoshooting einplanen."
-    konfidenz: hoch
-    validierung: "Mit Kunde besprechen"
-  - frage: "Pricing-Strategie"
-    annahme: "Kostenvoranschlag kostenlos, Preise nicht öffentlich"
-    konfidenz: mittel
-    validierung: "Klären ob Stundenpreise kommuniziert werden sollen"

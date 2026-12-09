@@ -26,7 +26,7 @@ Tool: Chrome DevTools → Accessibility → Farben
 <!-- Landmark Regions -->
 <header>          <!-- site header -->
   <nav>           <!-- primary nav -->
-<main id="main-content">  <!-- page content -->
+<main id="main">          <!-- page content, kommt aus BaseLayout -->
   <article>       <!-- self-contained content -->
   <section aria-labelledby="section-id">  <!-- thematic section -->
   <aside>         <!-- supplementary content -->
@@ -58,25 +58,22 @@ Tool: Chrome DevTools → Accessibility → Farben
 /* ❌ */
 *:focus { outline: none; }
 
-/* ✅ Eigenen Fokus-Stil definieren */
-*:focus-visible {
-  outline: 2px solid var(--color-primary);
+/* ✅ Eigenen Fokus-Stil definieren (im Template so in shared/src/styles/global.css) */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
-  border-radius: 2px;
 }
 ```
 
 ```astro
-<!-- Skip Navigation (erstes Element im body) -->
-<a
-  href="#main-content"
-  class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4
-         focus:z-50 focus:px-4 focus:py-2 focus:bg-primary
-         focus:text-primary-foreground focus:rounded"
->
-  Zum Hauptinhalt springen
-</a>
+<!-- Skip-Link: liefert shared/src/layouts/BaseLayout.astro als erstes Element im body
+     (Styles: .skip-link in global.css) — keinen zweiten anlegen -->
+<a href="#main" class="skip-link">Skip to content</a>
+<!-- … -->
+<main id="main">
 ```
+
+Der Linktext ist derzeit fest englisch; für deutschsprachige Projekte über Prop/i18n lösen.
 
 ## Bilder
 
@@ -127,10 +124,10 @@ Tool: Chrome DevTools → Accessibility → Farben
 <button
   aria-expanded="false"
   aria-controls="mobile-menu"
-  onclick="toggleMenu()"
 >
   Menü
 </button>
+<!-- Logik in einer Svelte-Island oder einem <script>: Inline-Handler (onclick="…") blockiert die CSP -->
 <nav id="mobile-menu" hidden>
   <!-- ... -->
 </nav>
@@ -202,15 +199,20 @@ Tool: Chrome DevTools → Accessibility → Farben
 
 ### Automatisiert (axe-core)
 ```typescript
-// e2e/accessibility.test.ts
+// e2e/<app>/a11y.spec.ts
 import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
 
-test('should have no accessibility violations', async ({ page }) => {
+test('homepage has no a11y violations', async ({ page }) => {
   await page.goto('/');
-  const results = await new AxeBuilder({ page }).analyze();
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
   expect(results.violations).toEqual([]);
 });
 ```
+
+Jede neue Seite in beiden Locales (`/…/` und `/de/…/`) aufnehmen.
 
 ### Manuell
 ```
