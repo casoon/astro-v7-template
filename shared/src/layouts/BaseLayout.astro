@@ -64,6 +64,10 @@ const alternates = robots?.includes('noindex')
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    {/* Each app ships favicon.ico, favicon.svg and apple-touch-icon.png in public/. */}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {/* Each app ships public/theme-init.js — a file, not inline: head scripts run before the CSP meta. */}
     <script is:inline src="/theme-init.js"></script>
     {robots && <meta name="robots" content={robots} />}

@@ -230,7 +230,7 @@ Favicon-Set:
   - Manifest-Icons         (192×192, 512×512)
 ```
 
-Das Template liefert nur `public/logo.svg` und keine Favicon-Links in `BaseLayout` — Favicon-Set und `<link rel="icon">` sind Projektaufgabe (pro App in `public/`).
+Das Template liefert pro App `favicon.svg`, `favicon.ico` und `apple-touch-icon.png` in `public/` (Platzhalter „A7“, eine Kopie je App wie `logo.svg`); `BaseLayout` verlinkt alle drei. Projektaufgabe: die drei Dateien durch das eigene Zeichen ersetzen (Touch-Icon ohne transparente Ecken, iOS rundet selbst) und bei Bedarf ein Web-App-Manifest mit 192/512-Icons ergänzen.
 
 ---
 

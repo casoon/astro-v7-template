@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- **Favicon:** Both apps ship `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`, and `BaseLayout` links them; browsers no longer request a missing `/favicon.ico`.
+
 ### Changed
 
 - **Build audit:** `@casoon/astro-post-audit` 0.13.0 — HTML validation, redirect, View Transitions, error-page and stylesheet-based checks (contrast, focus, reduced motion) run by default, and the CSP false positive for hash sources is gone; both apps build without findings. The synchronous `theme-init.js`, the starter's deliberately unwired 404 page and two false positives on Tailwind output are exempted in the audit config.
