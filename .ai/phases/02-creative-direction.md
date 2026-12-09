@@ -258,7 +258,7 @@ Die Dramaturgie ist Input für die Seitenstruktur in Phase 3.
 
 **Im Template:** `--transition-fast` (150 ms), `--transition-base` (200 ms), `--transition-slow` (300 ms), alle `cubic-bezier(0.4, 0, 0.2, 1)`, in `variables.css`; View Transitions 0.3 s in `global.css`; Starter bindet `tailwindcss-animate` ein. Zusätzliche Dauer-/Easing-Tokens (z.B. Spring): [`../knowledge/tailwind.md`](../knowledge/tailwind.md) → Motion Tokens.
 
-**Reduced Motion:** Das Template hat keinen globalen Reset — `global.css` deckt nur die `props-*`-Demos ab. Jede neue Animation braucht eine eigene Regel (Muster: [`../knowledge/accessibility.md`](../knowledge/accessibility.md) → Animationen) oder es wird der globale Reset aus `tailwind.md` eingeführt; Inhalte müssen ohne Animation sofort sichtbar sein.
+**Reduced Motion:** `global.css` setzt bei `prefers-reduced-motion: reduce` global alle Animationen und Transitions auf ihren Endzustand und schaltet Smooth Scrolling ab. Eine eigene Regel braucht nur eine Animation, deren Startzustand Inhalte verbirgt (z. B. Scroll-Reveal mit `opacity: 0`) — Muster: [`../knowledge/accessibility.md`](../knowledge/accessibility.md) → Animationen; Inhalte müssen ohne Animation sofort sichtbar sein.
 
 **Festzulegen:**
 

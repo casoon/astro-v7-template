@@ -138,16 +138,7 @@ Zusätzliche Easing-Tokens nur bei Bedarf ergänzen, z.B.:
 }
 ```
 
-Globaler Reduced-Motion-Reset (im Template **nicht** vorhanden — `global.css` deckt nur die `props-*`-Demos ab; einführen oder pro Animation eine eigene Regel schreiben):
-
-```css
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-```
+Reduced Motion: `shared/src/styles/global.css` enthält einen globalen Reset — bei `prefers-reduced-motion: reduce` springen alle Animationen und Transitions (auch View Transitions) sofort in den Endzustand, Smooth Scrolling ist aus. Eigene Regeln braucht nur, was **ohne** Animation unsichtbar bliebe (Startzustand `opacity: 0`, verschobenes `transform`), siehe [`accessibility.md`](accessibility.md) → Animationen.
 
 ## Responsive Design
 

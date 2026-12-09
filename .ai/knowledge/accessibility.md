@@ -181,7 +181,8 @@ Der Linktext ist derzeit fest englisch; für deutschsprachige Projekte über Pro
 ## Animationen
 
 ```css
-/* Immer prefers-reduced-motion respektieren */
+/* Den globalen Reset (Dauer → 0) liefert global.css. Selbst ergänzen muss man nur
+   Startzustände, die Inhalte verbergen — sonst bleiben sie unsichtbar. */
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in {
     animation: none;

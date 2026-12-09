@@ -4,6 +4,7 @@
 
 ### Added
 
+- **Accessibility:** With reduced motion requested, all animations, transitions and View Transitions finish instantly and smooth scrolling is off, not only the prop-for-that demos.
 - **Favicon:** Both apps ship `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`, and `BaseLayout` links them; browsers no longer request a missing `/favicon.ico`.
 
 ### Changed

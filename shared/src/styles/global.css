@@ -309,6 +309,33 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Global reset: animations and transitions jump to their end state (a near-zero
+     duration keeps transitionend/animationend firing); smooth scrolling is off. */
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* biome-ignore-start lint/complexity/noImportantStyles: the reset must win over component and utility styles */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Separate rule: a browser without View Transitions would drop the whole list above. */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+  }
+  /* biome-ignore-end lint/complexity/noImportantStyles: end of reduced-motion reset */
+
+  /* Content hidden until revealed must be visible without the animation. */
   [data-props-for~="visibility"] {
     opacity: 1;
     transition: none;
