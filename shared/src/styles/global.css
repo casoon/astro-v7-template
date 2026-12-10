@@ -114,8 +114,9 @@
     top: 0;
   }
 
-  /* prop-for-that: scroll-reveal via [data-props-for~="visibility"] */
-  [data-props-for~="visibility"] {
+  /* prop-for-that: scroll-reveal via [data-props-for~="visibility"]. Hidden only once JS
+     runs (theme-init.js drops .no-js), so the content stays visible without it. */
+  :root:not(.no-js) [data-props-for~="visibility"] {
     opacity: var(--live-visible, 0);
     transition: opacity 0.4s ease;
   }

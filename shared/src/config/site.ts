@@ -19,6 +19,8 @@ export const siteProfile = {
   logoPath: '/logo.svg',
   /** First publication of the site — used as WebPage `datePublished`. */
   launchDate: '2026-02-23',
+  /** IANA zone of the publisher; JSON-LD date-only values become midnight here. */
+  timeZone: 'UTC',
 };
 
 /**

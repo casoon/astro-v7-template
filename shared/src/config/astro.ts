@@ -6,6 +6,7 @@
 
 import { existsSync, readFileSync } from 'node:fs';
 import { parseEnv } from 'node:util';
+import { siteProfile } from './site';
 
 /**
  * Environment for astro.config.mjs. Astro evaluates the config with Vite's default `VITE_`
@@ -118,6 +119,8 @@ export function structuredDataOptions<T extends object>(siteName: string, option
     // Recommended-field warnings ask for business data (address, phone, sameAs, …) that a
     // template can't provide. JSON-LD validity is still checked by post-audit (check_json_ld).
     warnOnMissingRecommended: false,
+    // Date-only values (e.g. `launchDate`) become midnight in this zone.
+    timeZone: siteProfile.timeZone,
     ...options,
   };
 }
@@ -205,15 +208,19 @@ export function postAuditOptions(
       structured_data: { check_json_ld: true },
       html_validation: { enabled: true },
       css_architecture: { enabled: true },
+      // Dist-only production audits from the post-audit rollout guide.
+      i18n_audit: { enabled: true },
+      crawl_budget: { enabled: true },
+      render_blocking: { enabled: true },
+      privacy_security: { enabled: true },
+      structured_data_graph: { enabled: true },
       severity: {
         'html/assertion.roles.unnecessary-list': 'off',
         // public/theme-init.js must run before first paint (no theme flash), so it stays sync.
         'render-blocking/sync-head-scripts': 'off',
-        // False positives on Tailwind v4 output, remove once fixed upstream:
-        // theme variables in `:root,:host{}` are not resolved (casoon/astro-post-audit#163),
-        // preflight's `::-webkit-calendar-picker-indicator{line-height:1}` hits every <p> (#164).
-        'contrast/text-undetermined': 'off',
-        'text/line-height-tight': 'off',
+        // Heuristic production audits (rollout guide): report, don't gate.
+        'privacy-security/third-party-domains': 'info',
+        'crawl-budget/noindex-with-internal-demand': 'info',
         ...severity,
       },
       content_quality: {

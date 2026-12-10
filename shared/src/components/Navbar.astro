@@ -21,19 +21,19 @@ function normalizePath(path: string): string {
 }
 ---
 
-<header class="sticky top-0 z-[var(--z-sticky)] h-[var(--nav-height)] border-b border-border bg-[var(--color-surface)] backdrop-blur-[12px]">
+<header class="sticky top-0 z-[var(--z-sticky)] h-[var(--nav-height)] border-b border-border bg-surface">
 <nav aria-label="Main navigation" class="h-full">
-  <div class="relative mx-auto flex h-full max-w-[72rem] items-center px-[var(--space-lg)]">
+  <div class="mx-auto grid h-full max-w-[72rem] grid-cols-[1fr_auto_1fr] items-center px-[var(--space-lg)]">
     <a
       href={homeHref}
-      class="text-lg font-bold text-text no-underline"
+      class="justify-self-start text-lg font-bold text-text no-underline"
       aria-current={normalizePath(currentPath) === normalizePath(homeHref) ? 'page' : undefined}
     >{siteName}</a>
 
     {links.length > 0 && (
-      <ul class="absolute inset-x-0 flex justify-center gap-[var(--space-md)] list-none p-0 pointer-events-none" role="list">
+      <ul class="flex gap-[var(--space-md)] list-none p-0" role="list">
         {links.map((link) => (
-          <li class="pointer-events-auto">
+          <li>
             <a
               href={link.href}
               class:list={[
@@ -54,7 +54,7 @@ function normalizePath(path: string): string {
       </ul>
     )}
 
-    <div class="ml-auto flex items-center gap-[var(--space-sm)]">
+    <div class="col-start-3 justify-self-end flex items-center gap-[var(--space-sm)]">
       <slot />
     </div>
   </div>

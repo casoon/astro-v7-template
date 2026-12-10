@@ -13,7 +13,7 @@
   /* Colors - Light mode defaults (resolved OKLCH values) */
   --color-bg: oklch(98% 0 0);
   --color-bg-secondary: oklch(96% 0 0);
-  --color-surface: oklch(100% 0 0 / 0.95);
+  --color-surface: oklch(100% 0 0);
   --color-text: oklch(18% 0 0);
   --color-text-secondary: oklch(44% 0 0);
   --color-text-inverse: oklch(98% 0 0);

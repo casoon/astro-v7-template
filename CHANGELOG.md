@@ -10,9 +10,12 @@
 
 ### Changed
 
-- **Build audit:** `@casoon/astro-post-audit` 0.13.0 — HTML validation, redirect, View Transitions, error-page and stylesheet-based checks (contrast, focus, reduced motion) run by default, and the CSP false positive for hash sources is gone; both apps build without findings. The synchronous `theme-init.js`, the starter's deliberately unwired 404 page and two false positives on Tailwind output are exempted in the audit config.
+- **Build audit:** `@casoon/astro-post-audit` 0.13.2 — HTML validation, redirect, View Transitions, error-page and stylesheet-based checks (contrast, focus, reduced motion) and JSON-LD date checks run by default; both apps also run the production audits for i18n, crawl budget, render blocking, privacy and the structured-data graph, and build without a single finding. Only the synchronous `theme-init.js` is exempted.
 - **Dependencies:** Updated workspace packages (Astro 7.4.14, Svelte 5.60, Wrangler 4.171, Biome 2.6.10 with migrated config, Playwright 1.65); TypeScript stays on 6 and Node types on 24.
-- **Dependencies:** `@casoon/astro-site-files` 0.9.1, `@casoon/astro-structured-data` 2.10.0, `@casoon/astro-webvitals` 0.6.0 and `@casoon/nosecrets` 0.5.2.
+- **Dependencies:** `@casoon/astro-site-files` 0.9.1, `@casoon/astro-structured-data` 2.11.0, `@casoon/astro-webvitals` 0.6.0 and `@casoon/nosecrets` 0.5.2.
+- **Structured data:** Date-time fields carry time and time zone; date-only values such as `launchDate` become midnight in `siteProfile.timeZone` (`UTC` in the template).
+- **Starter:** `wrangler.toml` names the Worker entry (`main`) explicitly, as Astro's Cloudflare guide does.
+- **Design:** Surfaces (`--color-surface`) are opaque and the header has no backdrop blur, so text contrast no longer depends on what scrolls underneath; the header lays out logo, links and actions in a grid instead of an absolutely positioned link list.
 - **Sitemap:** Both apps write sitemaps without `<priority>` and `<changefreq>` (`includeDeprecatedTags: false`), which Google ignores; `lastmod` comes from each page's own modified date.
 - **Shared code:** Both apps take OG image generation (`writeOgImages()`), the `t(locale)` helper (`createTranslator()`), the prop-for-that integration (now `@astro-v7/shared/integrations/props-for-that`) and the dev server, sitemap and structured-data options (`devServer()`, `sitemapOptions()`, `structuredDataOptions()`) from `@astro-v7/shared` instead of keeping copies; the blog's OG images now skip drafts.
 - **Dependencies:** `@playwright/test` and `@casoon/nosecrets` versions live in the pnpm catalog like all others.
@@ -22,6 +25,8 @@
 
 ### Fixed
 
+- **Starter:** Links to the contact page carry the trailing slash, so they no longer go through a redirect.
+- **Starter:** The scroll-reveal demo is hidden only once JavaScript runs; without it the card stays visible.
 - **OG images:** The footer with site name and tagline was rendered below the visible area and missing from every image.
 - **Accessibility:** Blog posts show a breadcrumb, the logo marks the home page with `aria-current`, focusable code blocks are named regions, and the starter's external links open in the same tab.
 - **404 pages:** No second skip link and no `<main>` nested in the layout's; the text says why a link may be dead.

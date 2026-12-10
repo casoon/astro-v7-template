@@ -28,8 +28,8 @@ catalogs:
       specifier: ^2.6.10
       version: 2.6.10
     '@casoon/astro-post-audit':
-      specifier: ^0.13.0
-      version: 0.13.0
+      specifier: ^0.13.2
+      version: 0.13.2
     '@casoon/astro-site-files':
       specifier: ^0.9.1
       version: 0.9.1
@@ -37,8 +37,8 @@ catalogs:
       specifier: ^0.4.1
       version: 0.4.1
     '@casoon/astro-structured-data':
-      specifier: ^2.10.0
-      version: 2.10.0
+      specifier: ^2.11.0
+      version: 2.11.0
     '@casoon/astro-webvitals':
       specifier: ^0.6.0
       version: 0.6.0
@@ -187,7 +187,7 @@ importers:
         version: 0.4.1(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       '@casoon/astro-structured-data':
         specifier: 'catalog:'
-        version: 2.10.0(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        version: 2.11.0(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       '@fontsource/fira-code':
         specifier: 'catalog:'
         version: 5.3.0
@@ -227,7 +227,7 @@ importers:
         version: 0.9.12(@emnapi/runtime@1.11.3)(prettier@3.9.10)(typescript@6.0.3)
       '@casoon/astro-post-audit':
         specifier: 'catalog:'
-        version: 0.13.0(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        version: 0.13.2(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -257,7 +257,7 @@ importers:
         version: 0.4.1(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       '@casoon/astro-structured-data':
         specifier: 'catalog:'
-        version: 2.10.0(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        version: 2.11.0(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       '@casoon/astro-webvitals':
         specifier: 'catalog:'
         version: 0.6.0(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
@@ -288,7 +288,7 @@ importers:
         version: 0.9.12(@emnapi/runtime@1.11.3)(prettier@3.9.10)(typescript@6.0.3)
       '@casoon/astro-post-audit':
         specifier: 'catalog:'
-        version: 0.13.0(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        version: 0.13.2(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -303,7 +303,7 @@ importers:
     dependencies:
       '@casoon/astro-structured-data':
         specifier: 'catalog:'
-        version: 2.10.0(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        version: 2.11.0(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       '@lucide/svelte':
         specifier: 'catalog:'
         version: 1.87.0(svelte@5.60.2)
@@ -653,8 +653,8 @@ packages:
     resolution: {integrity: sha512-CuNiSqg7+e1cO/GjffyMOm5Tt2jUF9CWHHnvQ/UkqvtkGfHdgwEC0wpmq7fkN3gxwpRnrAN0WzO3vREKmNolMQ==}
     engines: {node: '>=18'}
 
-  '@casoon/astro-post-audit@0.13.0':
-    resolution: {integrity: sha512-7geWu+jitT5n1TAinw0obvmxFB52pjxuwg2Nvd/jNpCtvzS3w5yJsy+NMN2NzimKUYp4rG8jfJhklFn0P+W1nQ==}
+  '@casoon/astro-post-audit@0.13.2':
+    resolution: {integrity: sha512-PvuUs+KJtnzH+5ZHcG0VzXq7/tRl1Jx2y20EdhYz5jlHERrewJXf0NiOrB81xWP41ZhhzdSErJOmqRwrOEGsMg==}
     engines: {node: '>=18'}
     cpu: [x64, arm64]
     os: [darwin, linux, win32]
@@ -676,8 +676,8 @@ packages:
     peerDependencies:
       astro: ^5.0.0 || ^6.0.0 || ^7.0.0
 
-  '@casoon/astro-structured-data@2.10.0':
-    resolution: {integrity: sha512-Uho9lZq9I3op1gxg0slq7feHcZdLtOVnx4/krcYmm99nGkr4zsLnLq8rmI/8Zt7sEVPaVcvgxanmEVnLcLrfYA==}
+  '@casoon/astro-structured-data@2.11.0':
+    resolution: {integrity: sha512-HDWkymdG3SVh9aDeAKm48bNmQZeNg6vKoB7ywY0Vjdqr35cEqcL8gmqSp2XSAOj+RSZ5Xtn5s1FR4PmPGt9mSw==}
     engines: {node: '>=18'}
     peerDependencies:
       astro: ^5.0.0 || ^6.0.0 || ^7.0.0
@@ -3468,7 +3468,7 @@ snapshots:
     dependencies:
       fontkitten: 1.0.3
 
-  '@casoon/astro-post-audit@0.13.0(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
+  '@casoon/astro-post-audit@0.13.2(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
     dependencies:
       astro: 7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
 
@@ -3481,7 +3481,7 @@ snapshots:
       astro: 7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
       picocolors: 1.1.1
 
-  '@casoon/astro-structured-data@2.10.0(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
+  '@casoon/astro-structured-data@2.11.0(astro@7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
     dependencies:
       astro: 7.4.14(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
       schema-dts: 2.1.0

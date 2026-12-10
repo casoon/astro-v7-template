@@ -22,7 +22,7 @@ const ogImage = new URL(locale === 'de' ? '/og/de/home.png' : '/og/home.png', As
 
 const links = [
   { href: localePath('/', locale), label: tr('nav.home') },
-  { href: localePath('/contact', locale), label: tr('nav.contact') },
+  { href: localePath('/contact/', locale), label: tr('nav.contact') },
 ];
 ---
 
@@ -40,7 +40,7 @@ const links = [
       <Button href="https://docs.astro.build">
         {tr('home.cta.docs')}
       </Button>
-      <Button href={localePath('/contact', locale)} variant="secondary">
+      <Button href={localePath('/contact/', locale)} variant="secondary">
         {tr('home.cta.contact')}
       </Button>
     </div>

@@ -45,7 +45,7 @@
 
   --color-bg: var(--color-neutral-50);
   --color-bg-secondary: var(--color-neutral-100);
-  --color-surface: oklch(100% 0 0 / 0.95);
+  --color-surface: oklch(100% 0 0);
 
   --color-text: var(--color-neutral-900);
   --color-text-secondary: var(--color-neutral-600);
@@ -134,7 +134,7 @@
 .dark {
   --color-bg: var(--color-neutral-950);
   --color-bg-secondary: var(--color-neutral-900);
-  --color-surface: oklch(18% 0 0 / 0.95);
+  --color-surface: oklch(18% 0 0);
 
   --color-text: var(--color-neutral-50);
   --color-text-secondary: var(--color-neutral-400);
