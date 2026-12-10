@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **Build audit:** `@casoon/astro-post-audit` 0.14.0 — invalid JSON-LD dates and dates without time or time zone now fail the build; both apps pass unchanged.
+
 ## [1.5.0] - 2026-12-10
 
 ### Added
