@@ -18,6 +18,7 @@
 - **Dependencies:** `@playwright/test` and `@casoon/nosecrets` versions live in the pnpm catalog like all others.
 - **AI framework:** `.ai/` has one file per phase under `.ai/phases/` (the separate craft prompts in `.ai/prompts/` are merged into them), shared roles in `.ai/roles.md`, a short orchestrator, one quality-gate system with K.O. criteria, and `knowledge/` plus the example YAMLs match the template's actual tokens, i18n, CSP, image service and project schema.
 - **Docs:** README explains the monorepo, how to keep the template up to date and its setup for coding agents; overlapping sections are merged and stale version and sitemap details are corrected; the retired product website link is gone.
+- **Contributors:** E2E tests wait for the theme toggle island to hydrate before clicking it; a click on the server-rendered button was occasionally lost.
 
 ### Fixed
 

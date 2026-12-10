@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { themeToggle } from '../shared/theme';
 
 test.describe('Starter – Theme Toggle', () => {
   test('theme toggle button is visible', async ({ page }) => {
@@ -9,12 +10,12 @@ test.describe('Starter – Theme Toggle', () => {
   test('clicking toggle switches dark class', async ({ page }) => {
     await page.goto('/');
     const html = page.locator('html');
-    const toggle = page.getByRole('button', { name: /switch to/i });
+    const toggle = await themeToggle(page);
 
     const hadDark = await html.evaluate((el) => el.classList.contains('dark'));
     await toggle.click();
-    const hasDark = await html.evaluate((el) => el.classList.contains('dark'));
 
-    expect(hasDark).not.toBe(hadDark);
+    if (hadDark) await expect(html).not.toHaveClass(/\bdark\b/);
+    else await expect(html).toHaveClass(/\bdark\b/);
   });
 });
