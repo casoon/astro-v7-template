@@ -1,14 +1,20 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
+import { type OgDesign, ogDesign } from '../config/site';
+
+export type { OgDesign };
 
 export interface OgImageOptions {
   title: string;
   description?: string;
   siteName: string;
+  design?: OgDesign;
+  /** SVG markup of the mark shown next to the site name; omit for none. */
+  logoSvg?: string;
 }
 
 /**
@@ -22,7 +28,7 @@ export async function generateOgImage(
   // shared ArrayBuffer, so `.buffer` may start with unrelated bytes.
   fontData: Buffer
 ): Promise<Uint8Array> {
-  const { title, description, siteName } = options;
+  const { title, description, siteName, design = ogDesign, logoSvg } = options;
 
   const svg = await satori(
     {
@@ -34,9 +40,10 @@ export async function generateOgImage(
           justifyContent: 'space-between',
           width: '100%',
           height: '100%',
+          boxSizing: 'border-box',
           padding: '60px 80px',
-          background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)',
-          color: '#f5f5f5',
+          background: design.background,
+          color: design.text,
           fontFamily: 'Inter',
         },
         children: [
@@ -64,7 +71,7 @@ export async function generateOgImage(
                         props: {
                           style: {
                             fontSize: 24,
-                            color: '#a0aec0',
+                            color: design.muted,
                             lineHeight: 1.5,
                           },
                           children:
@@ -85,24 +92,49 @@ export async function generateOgImage(
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                borderTop: '1px solid rgba(255,255,255,0.15)',
+                borderTop: `1px solid ${design.border}`,
                 paddingTop: '24px',
               },
               children: [
                 {
                   type: 'div',
                   props: {
-                    style: { fontSize: 22, fontWeight: 600 },
-                    children: siteName,
+                    style: { display: 'flex', alignItems: 'center', gap: '16px' },
+                    children: [
+                      ...(logoSvg
+                        ? [
+                            {
+                              type: 'img',
+                              props: {
+                                src: `data:image/svg+xml;base64,${Buffer.from(logoSvg).toString('base64')}`,
+                                width: 48,
+                                height: 48,
+                                style: { width: 48, height: 48 },
+                              },
+                            },
+                          ]
+                        : []),
+                      {
+                        type: 'div',
+                        props: {
+                          style: { fontSize: 22, fontWeight: 600 },
+                          children: siteName,
+                        },
+                      },
+                    ],
                   },
                 },
-                {
-                  type: 'div',
-                  props: {
-                    style: { fontSize: 18, color: '#a0aec0' },
-                    children: 'Built with Astro v7',
-                  },
-                },
+                ...(design.tagline
+                  ? [
+                      {
+                        type: 'div',
+                        props: {
+                          style: { fontSize: 18, color: design.muted },
+                          children: design.tagline,
+                        },
+                      },
+                    ]
+                  : []),
               ],
             },
           },
@@ -139,21 +171,31 @@ export interface OgPage {
 
 /**
  * Render OG images into `<app>/public/og/`. Inter 700 is resolved from the app's own
- * `@fontsource/inter` dependency.
+ * `@fontsource/inter` dependency; the design comes from `ogDesign` in `config/site.ts`
+ * unless the app passes its own. The mark is the app's `public/favicon.svg` (paths only,
+ * so it renders without fonts) when present.
  * @param appRoot the app directory, e.g. `new URL('..', import.meta.url)` from `scripts/`
  */
-export async function writeOgImages(appRoot: URL, siteName: string, pages: OgPage[]) {
+export async function writeOgImages(
+  appRoot: URL,
+  siteName: string,
+  pages: OgPage[],
+  design: OgDesign = ogDesign
+) {
   const require = createRequire(new URL('package.json', appRoot));
   const fontData = readFileSync(
     require.resolve('@fontsource/inter/files/inter-latin-700-normal.woff')
   );
-  const outDir = join(fileURLToPath(appRoot), 'public', 'og');
+  const publicDir = join(fileURLToPath(appRoot), 'public');
+  const logoPath = join(publicDir, 'favicon.svg');
+  const logoSvg = existsSync(logoPath) ? readFileSync(logoPath, 'utf8') : undefined;
+  const outDir = join(publicDir, 'og');
 
   console.log('Generating OG images...');
   for (const page of pages) {
     const outPath = join(outDir, page.file);
     mkdirSync(dirname(outPath), { recursive: true });
-    writeFileSync(outPath, await generateOgImage({ ...page, siteName }, fontData));
+    writeFileSync(outPath, await generateOgImage({ ...page, siteName, design, logoSvg }, fontData));
     console.log(`  ✓ ${page.file}`);
   }
   console.log('Done.');

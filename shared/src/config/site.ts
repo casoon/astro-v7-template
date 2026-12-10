@@ -21,6 +21,31 @@ export const siteProfile = {
   launchDate: '2026-02-23',
 };
 
+/**
+ * Open Graph image design (`writeOgImages()`). Satori takes CSS colours and gradients but
+ * not the oklch tokens of theme.css, so the brand colours are repeated here in hex —
+ * change them together with `--color-accent`. Text needs ≥ 4.5:1 against the background.
+ */
+export interface OgDesign {
+  /** CSS background: a colour or a linear-gradient(). */
+  background: string;
+  text: string;
+  /** Description and tagline. */
+  muted: string;
+  /** Line above the footer. */
+  border: string;
+  /** Shown bottom right; empty for none. */
+  tagline?: string;
+}
+
+export const ogDesign: OgDesign = {
+  background: 'linear-gradient(135deg, #062f42 0%, #0b6e99 100%)',
+  text: '#ffffff',
+  muted: '#d3e7f1',
+  border: 'rgba(255, 255, 255, 0.2)',
+  tagline: 'Built with Astro v7',
+};
+
 /** Fictional credits demonstrate humans.txt without publishing personal contact data. */
 export const siteCredits = {
   team: [{ name: 'Example Template Team (demo)', role: 'Design and development' }],

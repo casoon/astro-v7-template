@@ -215,7 +215,7 @@ Budget-Obergrenzen (Hero < 200 KB, Body < 100 KB, Thumbnail < 30 KB): `performan
 - Ausführen mit `pnpm generate:og`; läuft automatisch vor `astro build` (`build`-Script der App).
 - Ausgabe nach `public/og/` (gitignored), Pfad = URL-Pfad: `home.png`, `contact.png`, `de/home.png`, `blog/<slug>.png`, `de/blog/<slug>.png`. Der Blog erzeugt Post-Bilder automatisch aus allen veröffentlichten Posts; neue statische Seiten im Starter in `generate-og.ts` eintragen.
 - `BaseLayout` nimmt `ogImage`; ohne Angabe fällt die Seite auf `/og/home.png` zurück. Die Meta-Tags (OG + Twitter/X, das auf `og:image` zurückfällt) setzt `@casoon/astro-structured-data`.
-- Design anpassen in `generateOgImage()`: Gradient und Textfarben sind dort fest kodiert (Template-Dunkelblau) — auf die Brand Colors aus dem Token-System umstellen, Logo ergänzen, Fußzeile „Built with Astro v7“ ersetzen.
+- Design anpassen über `ogDesign` in `shared/src/config/site.ts`: Hintergrund (Farbe oder `linear-gradient()`), Text-, Neben- und Linienfarbe, Tagline unten rechts (Platzhalter „Built with Astro v7“ ersetzen oder leeren). Satori versteht die oklch-Tokens aus `theme.css` nicht, deshalb stehen die Brand Colors dort als Hex — bei Änderungen an `--color-accent` mitziehen. Eine App kann ein eigenes `OgDesign` als viertes Argument an `writeOgImages()` geben. Das Zeichen neben dem Site-Namen ist die `public/favicon.svg` der App.
 
 Design-Anforderungen: Titel + Logo, Brand Colors, auch klein dargestellt sauber lesbar, kein Gradient, der die Lesbarkeit beeinträchtigt.
 

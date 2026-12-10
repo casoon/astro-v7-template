@@ -4,6 +4,7 @@
 
 ### Added
 
+- **OG images:** Colours, gradient and tagline come from `ogDesign` in `shared/src/config/site.ts` (or a design passed to `writeOgImages()`), and the footer shows the app's favicon mark next to the site name; the default design uses the template's brand blue.
 - **Accessibility:** With reduced motion requested, all animations, transitions and View Transitions finish instantly and smooth scrolling is off, not only the prop-for-that demos.
 - **Favicon:** Both apps ship `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`, and `BaseLayout` links them; browsers no longer request a missing `/favicon.ico`.
 
@@ -20,6 +21,7 @@
 
 ### Fixed
 
+- **OG images:** The footer with site name and tagline was rendered below the visible area and missing from every image.
 - **Accessibility:** Blog posts show a breadcrumb, the logo marks the home page with `aria-current`, focusable code blocks are named regions, and the starter's external links open in the same tab.
 - **404 pages:** No second skip link and no `<main>` nested in the layout's; the text says why a link may be dead.
 - **SEO:** Pages announce an `x-default` alternate next to their language versions.
