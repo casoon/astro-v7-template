@@ -90,14 +90,7 @@ export default defineConfig({
     }),
     structuredData(structuredDataOptions(env.PUBLIC_SITE_NAME)),
     speedMeasure(),
-    postAudit(
-      postAuditOptions(['404.html', 'web-vitals/index.html'], onDemandRoutes, {
-        // Deliberately unwired: with "404-page", Cloudflare answers navigations to on-demand
-        // routes (contact) with the 404 page without invoking the Worker (see wrangler.toml).
-        // The rule does not see that the Worker answers unknown paths (casoon/astro-post-audit#147).
-        'error-pages/404-not-wired': 'off',
-      })
-    ),
+    postAudit(postAuditOptions(['404.html', 'web-vitals/index.html'], onDemandRoutes)),
   ],
 
   vite: {
