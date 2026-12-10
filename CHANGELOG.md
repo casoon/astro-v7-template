@@ -2,35 +2,37 @@
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-10
+
 ### Added
 
-- **OG images:** Colours, gradient and tagline come from `ogDesign` in `shared/src/config/site.ts` (or a design passed to `writeOgImages()`), and the footer shows the app's favicon mark next to the site name; the default design uses the template's brand blue.
 - **Accessibility:** With reduced motion requested, all animations, transitions and View Transitions finish instantly and smooth scrolling is off, not only the prop-for-that demos.
 - **Favicon:** Both apps ship `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`, and `BaseLayout` links them; browsers no longer request a missing `/favicon.ico`.
+- **OG images:** Colours, gradient and tagline come from `ogDesign` in `shared/src/config/site.ts` (or a design passed to `writeOgImages()`), and the footer shows the app's favicon mark next to the site name; the default design uses the template's brand blue.
 
 ### Changed
 
-- **Build audit:** `@casoon/astro-post-audit` 0.13.2 — HTML validation, redirect, View Transitions, error-page and stylesheet-based checks (contrast, focus, reduced motion) and JSON-LD date checks run by default; both apps also run the production audits for i18n, crawl budget, render blocking, privacy and the structured-data graph, and build without a single finding. Only the synchronous `theme-init.js` is exempted.
+- **AI framework:** `.ai/` has one file per phase under `.ai/phases/` (the separate craft prompts in `.ai/prompts/` are merged into them), shared roles in `.ai/roles.md`, a short orchestrator, one quality-gate system with K.O. criteria, and `knowledge/` plus the example YAMLs match the template's actual tokens, i18n, CSP, image service and project schema.
+- **Build audit:** `@casoon/astro-post-audit` 0.13.2 with its production audits (i18n, crawl budget, render blocking, privacy, structured-data graph) switched on; both apps build without a single finding, and only the synchronous `theme-init.js` is exempted.
 - **Dependencies:** Updated workspace packages (Astro 7.4.14, Svelte 5.60, Wrangler 4.171, Biome 2.6.10 with migrated config, Playwright 1.65); TypeScript stays on 6 and Node types on 24.
 - **Dependencies:** `@casoon/astro-site-files` 0.9.1, `@casoon/astro-structured-data` 2.11.0, `@casoon/astro-webvitals` 0.6.0 and `@casoon/nosecrets` 0.5.2.
-- **Structured data:** Date-time fields carry time and time zone; date-only values such as `launchDate` become midnight in `siteProfile.timeZone` (`UTC` in the template).
-- **Starter:** `wrangler.toml` names the Worker entry (`main`) explicitly, as Astro's Cloudflare guide does.
-- **Design:** Surfaces (`--color-surface`) are opaque and the header has no backdrop blur, so text contrast no longer depends on what scrolls underneath; the header lays out logo, links and actions in a grid instead of an absolutely positioned link list.
-- **Sitemap:** Both apps write sitemaps without `<priority>` and `<changefreq>` (`includeDeprecatedTags: false`), which Google ignores; `lastmod` comes from each page's own modified date.
-- **Shared code:** Both apps take OG image generation (`writeOgImages()`), the `t(locale)` helper (`createTranslator()`), the prop-for-that integration (now `@astro-v7/shared/integrations/props-for-that`) and the dev server, sitemap and structured-data options (`devServer()`, `sitemapOptions()`, `structuredDataOptions()`) from `@astro-v7/shared` instead of keeping copies; the blog's OG images now skip drafts.
 - **Dependencies:** `@playwright/test` and `@casoon/nosecrets` versions live in the pnpm catalog like all others.
-- **AI framework:** `.ai/` has one file per phase under `.ai/phases/` (the separate craft prompts in `.ai/prompts/` are merged into them), shared roles in `.ai/roles.md`, a short orchestrator, one quality-gate system with K.O. criteria, and `knowledge/` plus the example YAMLs match the template's actual tokens, i18n, CSP, image service and project schema.
+- **Design:** Surfaces (`--color-surface`) are opaque and the header has no backdrop blur, so text contrast no longer depends on what scrolls underneath; the header lays out logo, links and actions in a grid instead of an absolutely positioned link list.
 - **Docs:** README explains the monorepo, how to keep the template up to date and its setup for coding agents; overlapping sections are merged and stale version and sitemap details are corrected; the retired product website link is gone.
+- **Shared code:** OG image generation, the `t(locale)` helper, the prop-for-that integration (now `@astro-v7/shared/integrations/props-for-that`) and the dev server, sitemap and structured-data options come from `@astro-v7/shared` instead of a copy per app; the blog's OG images skip drafts.
+- **Sitemap:** Both apps write sitemaps without `<priority>` and `<changefreq>` (`includeDeprecatedTags: false`), which Google ignores; `lastmod` comes from each page's own modified date.
+- **Starter:** `wrangler.toml` names the Worker entry (`main`) explicitly, as Astro's Cloudflare guide does.
+- **Structured data:** Date-time fields carry time and time zone; date-only values such as `launchDate` become midnight in `siteProfile.timeZone` (`UTC` in the template).
 - **Contributors:** E2E tests wait for the theme toggle island to hydrate before clicking it; a click on the server-rendered button was occasionally lost.
 
 ### Fixed
 
+- **404 pages:** No second skip link and no `<main>` nested in the layout's; the text says why a link may be dead.
+- **Accessibility:** Blog posts show a breadcrumb, the logo marks the home page with `aria-current`, focusable code blocks are named regions, and the starter's external links open in the same tab.
+- **OG images:** The footer with site name and tagline was rendered below the visible area and missing from every image.
+- **SEO:** Pages announce an `x-default` alternate next to their language versions.
 - **Starter:** Links to the contact page carry the trailing slash, so they no longer go through a redirect.
 - **Starter:** The scroll-reveal demo is hidden only once JavaScript runs; without it the card stays visible.
-- **OG images:** The footer with site name and tagline was rendered below the visible area and missing from every image.
-- **Accessibility:** Blog posts show a breadcrumb, the logo marks the home page with `aria-current`, focusable code blocks are named regions, and the starter's external links open in the same tab.
-- **404 pages:** No second skip link and no `<main>` nested in the layout's; the text says why a link may be dead.
-- **SEO:** Pages announce an `x-default` alternate next to their language versions.
 - **Starter:** English demo copy uses fewer em-dashes.
 
 ### Security
