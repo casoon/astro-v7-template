@@ -4,7 +4,8 @@
 
 ### Changed
 
-- **Build audit:** `@casoon/astro-post-audit` 0.14.0 — invalid JSON-LD dates and dates without time or time zone now fail the build; both apps pass unchanged.
+- **Build audit:** `@casoon/astro-post-audit` 0.14.2 (from 0.14.0) — invalid JSON-LD dates and dates without time or time zone now fail the build; both apps pass unchanged.
+- **Structured data:** `@casoon/astro-structured-data` 2.14.1 (from 2.11.0).
 - **Dependencies:** `@lucide/svelte` 1.89, `wrangler` 4.172, `@casoon/astro-webvitals` 0.6.1, `sharp` 0.35.6 and patch releases of the fonts and tools.
 
 ## [1.5.0] - 2026-12-10

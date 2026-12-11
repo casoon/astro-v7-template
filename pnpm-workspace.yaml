@@ -31,8 +31,8 @@ catalog:
   "@astrojs/mdx": ^8.1.6
   "@astrojs/rss": ^4.0.20
   "@astrojs/svelte": ^9.1.6
-  "@casoon/astro-post-audit": ^0.14.0
-  "@casoon/astro-structured-data": ^2.11.0
+  "@casoon/astro-post-audit": ^0.14.2
+  "@casoon/astro-structured-data": ^2.14.1
   "@casoon/astro-site-files": ^0.9.1
   "@casoon/astro-speed-measure": ^0.4.1
   "@casoon/astro-webvitals": ^0.6.1
