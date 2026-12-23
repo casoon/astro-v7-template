@@ -24,6 +24,7 @@
 
 ### Security
 
+- **Starter:** Pages and API routes rendered on request, such as the contact pages, send the same security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) as static pages; `_headers` only covers static files.
 - **Dependencies:** Overrides lift `css-select` and `css-what` below `svgo`, and with them `domutils`, to patched versions; `pnpm audit` reports no known vulnerabilities.
 
 ## [1.5.0] - 2026-12-10

@@ -22,4 +22,22 @@ test.describe('Starter - built output smoke', () => {
       expect(response.headers()['cache-control'], path).toBe(expected);
     }
   });
+
+  test('static and on-demand responses carry the same security headers', async ({ request }) => {
+    const responses = [
+      await request.get('/'),
+      await request.get('/contact/'),
+      await request.get('/de/contact/'),
+      await request.get('/does-not-exist/'),
+      await request.post('/api/analytics/vitals/', { data: {} }),
+    ];
+    for (const response of responses) {
+      expect(response.headers(), response.url()).toMatchObject({
+        'x-frame-options': 'DENY',
+        'x-content-type-options': 'nosniff',
+        'referrer-policy': 'strict-origin-when-cross-origin',
+        'permissions-policy': 'camera=(), microphone=(), geolocation=()',
+      });
+    }
+  });
 });
