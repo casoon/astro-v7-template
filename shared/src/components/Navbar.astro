@@ -1,5 +1,6 @@
 ---
 import { getLocaleFromPath, localePath } from '../utils/i18n';
+import { uiStrings } from '../utils/ui-strings';
 
 export interface NavLink {
   href: string;
@@ -13,7 +14,8 @@ export interface Props {
 
 const { siteName, links = [] } = Astro.props;
 const currentPath = Astro.url.pathname;
-const homeHref = localePath('/', getLocaleFromPath(currentPath));
+const locale = getLocaleFromPath(currentPath);
+const homeHref = localePath('/', locale);
 
 function normalizePath(path: string): string {
   if (path === '/') return '/';
@@ -22,7 +24,7 @@ function normalizePath(path: string): string {
 ---
 
 <header class="sticky top-0 z-[var(--z-sticky)] h-[var(--nav-height)] border-b border-border bg-surface">
-<nav aria-label="Main navigation" class="h-full">
+<nav aria-label={uiStrings(locale)('mainNavigation')} class="h-full">
   <div class="mx-auto grid h-full max-w-[72rem] grid-cols-[1fr_auto_1fr] items-center px-[var(--space-lg)]">
     <a
       href={homeHref}

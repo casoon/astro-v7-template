@@ -10,10 +10,6 @@ export const baseEnvSchema = z.object({
     .string()
     .regex(/^(mailto:|https:\/\/)/)
     .optional(),
-  PUBLIC_ENABLE_DARK_MODE: z
-    .string()
-    .default('true')
-    .transform((val) => val === 'true'),
 });
 
 export type BaseEnv = z.infer<typeof baseEnvSchema>;

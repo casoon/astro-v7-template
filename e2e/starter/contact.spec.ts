@@ -35,6 +35,17 @@ test.describe('Starter – Contact Form', () => {
     await expect(page.getByRole('status')).toContainText('no message was sent');
   });
 
+  test('server-side validation errors are shown in the page language', async ({ page }) => {
+    await page.goto('/de/contact/');
+    await page.getByLabel('Name').fill('Ada');
+    // Passes the browser's email check, but not the server's.
+    await page.getByLabel('E-Mail').fill('ada@example');
+    await page.getByLabel('Betreff').fill('Hallo');
+    await page.getByLabel('Nachricht').fill('Test');
+    await page.getByRole('button', { name: 'Senden' }).click();
+    await expect(page.getByRole('alert')).toHaveText('Bitte gib eine gültige E-Mail-Adresse ein.');
+  });
+
   test('honeypot field is hidden from users and assistive tech', async ({ page }) => {
     await page.goto('/contact/');
     await expect(page.locator('#website')).toHaveAttribute('tabindex', '-1');

@@ -14,17 +14,14 @@ describe('validateEnv', () => {
     assert.equal(env.PUBLIC_SITE_URL, 'https://example.com');
     assert.equal(env.PUBLIC_SITE_NAME, 'Example');
     assert.equal(env.PUBLIC_LOCALE, 'en');
-    assert.equal(env.PUBLIC_ENABLE_DARK_MODE, true);
     assert.equal(env.PUBLIC_SECURITY_CONTACT, undefined);
   });
 
   it('prefers provided values over defaults', () => {
     const env = validateEnv(schema, {
       PUBLIC_SITE_URL: 'https://demo.example.org',
-      PUBLIC_ENABLE_DARK_MODE: 'false',
     });
     assert.equal(env.PUBLIC_SITE_URL, 'https://demo.example.org');
-    assert.equal(env.PUBLIC_ENABLE_DARK_MODE, false);
   });
 
   it('accepts mailto: and https: security contacts', () => {

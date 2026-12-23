@@ -1,6 +1,10 @@
 <script lang="ts">
 import { Moon, Sun } from '@lucide/svelte';
+import type { Locale } from '../utils/i18n';
+import { uiStrings } from '../utils/ui-strings';
 
+let { locale = 'en' }: { locale?: Locale } = $props();
+const ui = $derived(uiStrings(locale));
 let isDark = $state(false);
 
 $effect(() => {
@@ -26,7 +30,7 @@ function toggle() {
 <button
   onclick={toggle}
   class="theme-toggle"
-  aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+  aria-label={ui(isDark ? 'lightMode' : 'darkMode')}
   type="button"
 >
   {#if isDark}

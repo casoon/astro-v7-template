@@ -208,11 +208,14 @@ Prefetch ist global aktiv (`prefetch: { prefetchAll: true, defaultStrategy: 'vie
 
 ## Caching Headers (Cloudflare)
 
-Gesetzt in `apps/*/public/_headers` (erste passende Regel gewinnt):
+Gesetzt in `apps/*/public/_headers` . Cloudflare wendet **alle** passenden Regeln an und verkettet doppelte Header mit Komma — spezifische Regeln entfernen den geerbten Wert deshalb zuerst mit `! Cache-Control`:
 
 ```
-# Statische Assets (/_astro/*, /og/*, Bilder, /fonts/*): lang cachen
+# Gehashte Assets (/_astro/*): dauerhaft cachen
 Cache-Control: public, max-age=31536000, immutable
+
+# Bilder aus public/ (ohne Hash im Namen, auch /og/*): 1 Tag
+Cache-Control: public, max-age=86400
 
 # HTML: Browser revalidiert immer, Cloudflare-Edge cached 1 h
 Cache-Control: no-cache, s-maxage=3600

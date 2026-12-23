@@ -30,7 +30,7 @@ const links = [
 
   <Navbar slot="header" siteName="Astro v7" links={links}>
     <a href={localePath('/', otherLocale)} class="text-xs font-medium text-text-secondary hover:text-text no-underline">{otherLocale.toUpperCase()}</a>
-    <ThemeToggle client:load />
+    <ThemeToggle locale={locale} client:load />
   </Navbar>
 
   <section class="mx-auto max-w-3xl px-6 py-16 text-center">

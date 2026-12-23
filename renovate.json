@@ -31,7 +31,7 @@
     },
     {
       "groupName": "Svelte",
-      "matchPackageNames": ["svelte", "@sveltejs/**", "lucide-svelte"],
+      "matchPackageNames": ["svelte", "@sveltejs/**", "@lucide/svelte"],
       "automerge": false,
       "addLabels": ["dependencies", "svelte"]
     },

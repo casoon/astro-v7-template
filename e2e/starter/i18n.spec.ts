@@ -31,6 +31,13 @@ test.describe('Starter – i18n', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 
+  test('built-in component labels are German on German pages', async ({ page }) => {
+    await page.goto('/de/');
+    await expect(page.locator('.skip-link')).toHaveText('Zum Inhalt springen');
+    await expect(page.getByRole('navigation', { name: 'Hauptnavigation' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /modus wechseln/i })).toBeVisible();
+  });
+
   test('German contact page has translated content', async ({ page }) => {
     await page.goto('/de/contact/');
     await expect(page.locator('h1')).toContainText('Kontakt');

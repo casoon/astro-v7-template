@@ -5,8 +5,26 @@
 ### Changed
 
 - **Build audit:** `@casoon/astro-post-audit` 0.14.2 (from 0.14.0) — invalid JSON-LD dates and dates without time or time zone now fail the build; both apps pass unchanged.
+- **Caching:** Images from `public/` (OG images, logo, favicon) are cached for a day instead of a year, because their file names stay the same when they change.
+- **Dependencies:** Astro 7.5, Svelte 5.63, `@astrojs/mdx` 8.2, Wrangler 4.177, Playwright 1.66, `satori` 0.67, `@lucide/svelte` 1.95, pnpm 11.29 and patch releases of the other tools; `@astrojs/cloudflare` stays on 14, TypeScript on 6 and Node types on 24.
+- **Requirements:** Node.js 22.23.4 or later, as Astro 7.5 requires.
 - **Structured data:** `@casoon/astro-structured-data` 2.14.1 (from 2.11.0).
-- **Dependencies:** `@lucide/svelte` 1.89, `wrangler` 4.172, `@casoon/astro-webvitals` 0.6.1, `sharp` 0.35.6 and patch releases of the fonts and tools.
+- **Contributors:** CI declares read-only permissions and uses the current major versions of its actions; an E2E test checks that each response carries exactly one cache policy.
+
+### Removed
+
+- **Environment:** `PUBLIC_ENABLE_DARK_MODE`, which was validated but never had any effect.
+
+### Fixed
+
+- **Accessibility:** Skip link, main navigation, theme toggle, reading progress and table of contents are labelled in German on German pages.
+- **Caching:** Hashed assets were delivered with `no-cache` and `immutable` at once, because Cloudflare joins the headers of all matching `_headers` rules; every response now has one cache policy.
+- **Starter:** Validation errors of the contact form appear in the page language, and a failed submission shows an error message instead of nothing.
+- **Windows:** `pnpm dev` and `pnpm clean` no longer need `rm` ([#11](https://github.com/casoon/astro-v7-template/issues/11)), and blog post URLs are built correctly from Windows paths.
+
+### Security
+
+- **Dependencies:** Overrides lift `css-select` and `css-what` below `svgo`, and with them `domutils`, to patched versions; `pnpm audit` reports no known vulnerabilities.
 
 ## [1.5.0] - 2026-12-10
 

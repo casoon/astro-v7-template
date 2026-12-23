@@ -76,6 +76,12 @@ export default {
   'contact.success': 'Danke! Deine Nachricht wurde gesendet.',
   'contact.demoNotice':
     'Demo: Deine Eingaben sind gültig, es wurde aber keine Nachricht verschickt. Mail-Provider in src/actions/contact.ts anbinden.',
+  'contact.error.name': 'Bitte gib deinen Namen ein (höchstens 100 Zeichen).',
+  'contact.error.email': 'Bitte gib eine gültige E-Mail-Adresse ein.',
+  'contact.error.subject': 'Bitte gib einen Betreff ein (höchstens 200 Zeichen).',
+  'contact.error.message': 'Bitte gib eine Nachricht ein (höchstens 5.000 Zeichen).',
+  'contact.error.failed':
+    'Deine Nachricht konnte nicht gesendet werden. Bitte versuche es später erneut.',
 
   // 404
   '404.title': '404 - Seite nicht gefunden',

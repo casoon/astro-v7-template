@@ -73,6 +73,11 @@ export default {
   'contact.success': 'Thanks! Your message has been sent.',
   'contact.demoNotice':
     'Demo: your input is valid, but no message was sent. Connect a mail provider in src/actions/contact.ts.',
+  'contact.error.name': 'Please enter your name (up to 100 characters).',
+  'contact.error.email': 'Please enter a valid email address.',
+  'contact.error.subject': 'Please enter a subject (up to 200 characters).',
+  'contact.error.message': 'Please enter a message (up to 5,000 characters).',
+  'contact.error.failed': 'Your message could not be sent. Please try again later.',
 
   // 404
   '404.title': '404 - Page Not Found',
