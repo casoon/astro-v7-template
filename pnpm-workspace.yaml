@@ -18,19 +18,28 @@ overrides:
   nanoid: ^3.3.18
   fflate: ^0.7.5
   svgo: ^4.1.0
+  "svgo>css-select": ^7.0.0
+  "svgo>css-what": ^8.1.0
   "undici@7": ^7.30.1
   "ws@8": ^8.23.0
-  "@tailwindcss/typography>postcss-selector-parser": ^7.1.6
+  "@tailwindcss/typography>postcss-selector-parser": ^7.1.8
   sharp: ^0.35.6
+
+# astro2tsx (astro check) pins @emnapi/core 1.x but does not declare its runtime peer; pnpm
+# would pick the 2.0 beta of Astro's compiler and `astro check` crashes. Drop once fixed upstream.
+packageExtensions:
+  "@astrojs/astro2tsx@0.1.3":
+    dependencies:
+      "@emnapi/runtime": 1.11.3
 
 catalog:
   # Astro v7 (stable)
-  astro: ^7.4.14
+  astro: ^7.5.3
   "@astrojs/check": ^0.9.12
   "@astrojs/cloudflare": ^14.4.10
-  "@astrojs/mdx": ^8.1.6
+  "@astrojs/mdx": ^8.2.1
   "@astrojs/rss": ^4.0.20
-  "@astrojs/svelte": ^9.1.6
+  "@astrojs/svelte": ^9.1.7
   "@casoon/astro-post-audit": ^0.14.2
   "@casoon/astro-structured-data": ^2.14.1
   "@casoon/astro-site-files": ^0.9.1
@@ -44,40 +53,40 @@ catalog:
   tailwindcss-animate: ^1.0.7
 
   # Svelte 5
-  svelte: ^5.60.2
-  "@lucide/svelte": ^1.89.0
+  svelte: ^5.63.0
+  "@lucide/svelte": ^1.95.0
 
   # Core
   gray-matter: ^4.0.3
   prop-for-that: ^0.7.12
   # rehype-slug and remark-gfm removed — Sätteri (Astro v7 default markdown) provides both natively
   "@types/node": ^24.0.0
-  tsx: ^4.23.15
+  tsx: ^4.23.16
   typescript: ^6.0.3
   zod: ^4.6.7
   clsx: ^2.1.1
   tailwind-merge: ^3.7.3
-  satori: ^0.64.3
+  satori: ^0.67.1
   "@resvg/resvg-js": ^2.6.2
   sharp: ^0.35.6
 
   # Testing
   "@axe-core/playwright": ^4.14.1
-  "@playwright/test": ^1.65.2
+  "@playwright/test": ^1.66.1
 
   # Code analysis & security
-  fallow: ^3.56.0
-  "@casoon/nosecrets": ^0.5.2
+  fallow: ^3.59.1
+  "@casoon/nosecrets": ^0.5.3
 
   # Deployment
-  wrangler: ^4.172.1
+  wrangler: ^4.177.0
 
   # Formatting & Linting (Biome only - no more ESLint/Prettier hybrid)
-  "@biomejs/biome": ^2.6.10
+  "@biomejs/biome": ^2.6.11
   husky: ^9.1.7
-  lint-staged: ^17.7.0
+  lint-staged: ^17.7.1
 
   # Fonts (reduced set)
-  "@fontsource/inter": ^5.3.1
+  "@fontsource/inter": ^5.3.2
   "@fontsource/lora": ^5.3.1
   "@fontsource/fira-code": ^5.3.1

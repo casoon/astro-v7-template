@@ -1,6 +1,10 @@
 <script lang="ts">
 import { onMount } from 'svelte';
+import type { Locale } from '../utils/i18n';
+import { uiStrings } from '../utils/ui-strings';
 
+let { locale = 'en' }: { locale?: Locale } = $props();
+const ui = $derived(uiStrings(locale));
 let progress = $state(0);
 
 onMount(() => {
@@ -22,5 +26,5 @@ onMount(() => {
   aria-valuenow={Math.round(progress)}
   aria-valuemin={0}
   aria-valuemax={100}
-  aria-label="Reading progress"
+  aria-label={ui('readingProgress')}
 ></div>

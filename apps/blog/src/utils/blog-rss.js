@@ -21,7 +21,7 @@ export function getPublishedPosts() {
       const { data } = matter(raw);
       if (data.draft) return null;
       // en/<slug>.mdx → /blog/<slug>/, de/<slug>.mdx → /de/blog/<slug>/
-      const [locale, ...segments] = file.replace(/\.(mdx|md)$/, '').split('/');
+      const [locale, ...segments] = file.replace(/\.(mdx|md)$/, '').split(/[\\/]/);
       const slug = segments.join('/');
       return { locale, data, url: `${locale === 'en' ? '' : `/${locale}`}/blog/${slug}/` };
     })
