@@ -18,4 +18,13 @@ test.describe('Starter – Theme Toggle', () => {
     if (hadDark) await expect(html).not.toHaveClass(/\bdark\b/);
     else await expect(html).toHaveClass(/\bdark\b/);
   });
+
+  test('native controls follow the toggle, not the system setting', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/');
+    const html = page.locator('html');
+    await expect(html).toHaveCSS('color-scheme', 'light');
+    await (await themeToggle(page)).click();
+    await expect(html).toHaveCSS('color-scheme', 'dark');
+  });
 });

@@ -25,4 +25,14 @@ test.describe('Blog – Accessibility (WCAG 2.2 AA)', () => {
       .analyze();
     expect(results.violations).toEqual([]);
   });
+
+  test('404 page button is readable in dark mode', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/does-not-exist/');
+    const results = await new AxeBuilder({ page })
+      .include('main a')
+      .withRules(['color-contrast'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
 });

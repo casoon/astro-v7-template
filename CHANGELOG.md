@@ -9,6 +9,7 @@
 - **Dependencies:** Astro 7.5, Svelte 5.63, `@astrojs/mdx` 8.2, Wrangler 4.177, Playwright 1.66, `satori` 0.67, `@lucide/svelte` 1.95, pnpm 11.29 and patch releases of the other tools; `@astrojs/cloudflare` stays on 14, TypeScript on 6 and Node types on 24.
 - **Requirements:** Node.js 22.23.4 or later, as Astro 7.5 requires.
 - **Structured data:** `@casoon/astro-structured-data` 2.14.1 (from 2.11.0).
+- **Contributors:** `pnpm audit:pages:dev` uses the starter's own port 5014 instead of 4321, where it could pick up another project's dev server.
 - **Contributors:** CI declares read-only permissions and uses the current major versions of its actions; an E2E test checks that each response carries exactly one cache policy.
 
 ### Removed
@@ -18,7 +19,18 @@
 ### Fixed
 
 - **Accessibility:** Skip link, main navigation, theme toggle, reading progress and table of contents are labelled in German on German pages.
+- **Accessibility:** Form messages in light mode and the 404 button in dark mode have enough contrast.
+- **Blog:** The reading progress bar is visible; it used a colour token that does not exist.
+- **Blog:** Post dates no longer shift by a day when the site is built west of UTC.
+- **Blog:** Breadcrumb data matches the visible breadcrumb and no longer links the missing `/de/blog/`.
+- **Blog:** The German home page links the German RSS feed. The English feed uses the publication date like the German one, escapes special characters and names authors in `dc:creator` instead of the email-only fields.
 - **Caching:** Hashed assets were delivered with `no-cache` and `immutable` at once, because Cloudflare joins the headers of all matching `_headers` rules; every response now has one cache policy.
+- **Coding agents:** The MCP configuration is in `.mcp.json`, where Claude Code reads it, instead of `.claude/mcp.json`.
+- **Dark mode:** Scrollbars and native form controls follow the theme toggle instead of the system setting.
+- **Environment:** Each app has its own `.env.example`; the one in the repo root suggested a `.env` that was never read.
+- **Images:** The Cloudflare adapter no longer binds Cloudflare Images or exposes a transforming `/_image/` endpoint; originals are served, as the `noop` image service intended.
+- **Navigation:** The theme icon keeps its size on narrow screens.
+- **Starter:** The contact form keeps the input after a validation error and rejects fields that contain only spaces.
 - **Starter:** Validation errors of the contact form appear in the page language, and a failed submission shows an error message instead of nothing.
 - **Windows:** `pnpm dev` and `pnpm clean` no longer need `rm` ([#11](https://github.com/casoon/astro-v7-template/issues/11)), and blog post URLs are built correctly from Windows paths.
 

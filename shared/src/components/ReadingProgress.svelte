@@ -20,7 +20,7 @@ onMount(() => {
 </script>
 
 <div
-  class="fixed left-0 top-0 h-0.5 bg-[var(--color-primary)] transition-none"
+  class="fixed left-0 top-0 h-0.5 bg-accent transition-none"
   style="width: {progress}%; z-index: var(--z-fixed)"
   role="progressbar"
   aria-valuenow={Math.round(progress)}

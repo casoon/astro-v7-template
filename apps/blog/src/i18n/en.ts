@@ -15,7 +15,6 @@ export default {
   // Breadcrumbs
   'breadcrumb.label': 'Breadcrumb',
   'breadcrumb.home': 'Home',
-  'breadcrumb.blog': 'Blog',
 
   // 404
   '404.title': '404 - Page Not Found',

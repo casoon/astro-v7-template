@@ -54,6 +54,19 @@ export function createI18nUtils<const TLocales extends readonly string[]>(config
 
 const defaultI18nUtils = createI18nUtils({ defaultLocale, locales });
 
+/**
+ * Format a frontmatter date. Date-only values are midnight UTC, so formatting in the build
+ * machine's zone would show the previous day west of Greenwich.
+ */
+export function formatDate(date: Date, locale: Locale): string {
+  return date.toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 /** Translation dictionary keyed by the default locale's keys */
 export type Translations<TKey extends string = string> = Record<TKey, string>;
 

@@ -6,7 +6,7 @@ import Tag from '@astro-v7/shared/components/Tag.astro';
 import ThemeToggle from '@astro-v7/shared/components/ThemeToggle.svelte';
 import BaseLayout from '@astro-v7/shared/layouts/BaseLayout.astro';
 import type { Locale } from '@astro-v7/shared/utils/i18n';
-import { localePath } from '@astro-v7/shared/utils/i18n';
+import { formatDate, localePath } from '@astro-v7/shared/utils/i18n';
 import { env } from '@/env';
 import { t } from '@/i18n';
 import { type BlogPost, getBlogPosts, getPostSlug } from '@/utils/blog-posts';
@@ -19,7 +19,6 @@ interface Props {
 const { locale } = Astro.props;
 const tr = t(locale);
 const otherLocale: Locale = locale === 'en' ? 'de' : 'en';
-const dateLocale = locale === 'de' ? 'de-DE' : 'en-US';
 const ogImage = new URL(locale === 'de' ? '/og/de/home.png' : '/og/home.png', Astro.site).href;
 
 const posts = await getBlogPosts(locale);
@@ -46,7 +45,7 @@ const links = [{ href: localePath('/', locale), label: tr('nav.home') }];
         <li>
           <Card href={localePath(`/blog/${getPostSlug(post)}/`, locale)}>
             <time datetime={post.data.date.toISOString()} class="mb-1 block text-xs text-text-secondary">
-              {post.data.date.toLocaleDateString(dateLocale, { year: 'numeric', month: 'long', day: 'numeric' })}
+              {formatDate(post.data.date, locale)}
             </time>
             <h3 class="mb-1 text-xl font-bold">{post.data.title}</h3>
             <p class="leading-relaxed text-text-secondary">{post.data.description}</p>
@@ -68,7 +67,7 @@ const links = [{ href: localePath('/', locale), label: tr('nav.home') }];
   <footer slot="footer" class="border-t border-border px-6 py-8 text-center text-sm text-text-secondary">
     <p>
       &copy; {new Date().getFullYear()} Astro v7 Blog.{' '}
-      <a href="/rss.xml">{tr('footer.rss')}</a>
+      <a href={localePath('/rss.xml', locale)}>{tr('footer.rss')}</a>
     </p>
   </footer>
 </BaseLayout>

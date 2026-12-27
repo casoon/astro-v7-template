@@ -1,3 +1,4 @@
+import { escapeXml } from '@astro-v7/shared/utils/xml';
 import type { APIRoute } from 'astro';
 
 export const prerender = false;
@@ -15,20 +16,6 @@ function getStaticRoute(file: string): string | undefined {
   }
 
   return path.endsWith('/') ? path : `${path}/`;
-}
-
-function escapeXml(value: string): string {
-  return value.replace(
-    /[&<>"']/g,
-    (character) =>
-      ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&apos;',
-      })[character] ?? character
-  );
 }
 
 /**

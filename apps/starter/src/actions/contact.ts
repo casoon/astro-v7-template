@@ -3,10 +3,10 @@ import { defineAction } from 'astro:actions';
 
 // Visitors see the localized `contact.error.*` texts from src/i18n, not Zod's messages.
 const contactMessageSchema = z.object({
-  name: z.string().min(1).max(100),
+  name: z.string().trim().min(1).max(100),
   email: z.email(),
-  subject: z.string().min(1).max(200),
-  message: z.string().min(1).max(5000),
+  subject: z.string().trim().min(1).max(200),
+  message: z.string().trim().min(1).max(5000),
 });
 
 type ContactMessage = z.infer<typeof contactMessageSchema>;

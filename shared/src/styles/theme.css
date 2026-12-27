@@ -21,9 +21,9 @@
   --color-border-secondary: oklch(86% 0 0);
   --color-accent: oklch(48% 0.16 220);
   --color-accent-hover: oklch(38% 0.12 220);
-  --color-success: oklch(68% 0.16 145);
+  --color-success: oklch(42% 0.12 145);
   --color-warning: oklch(75% 0.14 85);
-  --color-error: oklch(62% 0.22 25);
+  --color-error: oklch(46% 0.18 25);
   --color-info: oklch(68% 0.16 250);
 
   /* Shadows */

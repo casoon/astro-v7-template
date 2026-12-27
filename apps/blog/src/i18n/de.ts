@@ -17,7 +17,6 @@ export default {
   // Breadcrumbs
   'breadcrumb.label': 'Brotkrumen-Navigation',
   'breadcrumb.home': 'Startseite',
-  'breadcrumb.blog': 'Blog',
 
   // 404
   '404.title': '404 - Seite nicht gefunden',

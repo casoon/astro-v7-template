@@ -7,9 +7,19 @@ interface Props {
   name: string;
   required?: boolean;
   type?: string;
+  value?: string;
 }
 
-const { autocomplete, error, id, label, name, required = false, type = 'text' } = Astro.props;
+const {
+  autocomplete,
+  error,
+  id,
+  label,
+  name,
+  required = false,
+  type = 'text',
+  value,
+} = Astro.props;
 const errorMessage = Array.isArray(error) ? error[0] : error;
 const errorId = `${id}-error`;
 ---
@@ -20,6 +30,7 @@ const errorId = `${id}-error`;
     type={type}
     id={id}
     name={name}
+    value={value}
     required={required}
     autocomplete={autocomplete}
     aria-invalid={!!errorMessage}
