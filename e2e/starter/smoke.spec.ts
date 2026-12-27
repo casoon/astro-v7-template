@@ -40,4 +40,12 @@ test.describe('Starter - built output smoke', () => {
       });
     }
   });
+
+  test('image endpoint serves originals instead of Cloudflare Images transforms', async ({
+    request,
+  }) => {
+    const response = await request.get('/_image/?href=/og/home.png&w=100&f=webp');
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toBe('image/png');
+  });
 });

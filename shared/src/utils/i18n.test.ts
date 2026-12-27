@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { createI18nUtils, useTranslations } from './i18n.js';
+import { createI18nUtils, formatDate, useTranslations } from './i18n.js';
 
 const { getLocaleFromPath, localePath, switchLocalePath } = createI18nUtils({
   defaultLocale: 'en',
@@ -49,6 +49,22 @@ describe('switchLocalePath', () => {
 
   it('keeps the path when the locale does not change', () => {
     assert.equal(switchLocalePath('/de/contact/', 'de'), '/de/contact/');
+  });
+});
+
+describe('formatDate', () => {
+  it('shows the frontmatter day whatever zone the build runs in', () => {
+    const zone = process.env.TZ;
+    process.env.TZ = 'America/New_York';
+    try {
+      const date = new Date('2026-02-24');
+      assert.equal(date.getDate(), 23);
+      assert.equal(formatDate(date, 'en'), 'February 24, 2026');
+      assert.equal(formatDate(date, 'de'), '24. Februar 2026');
+    } finally {
+      if (zone === undefined) delete process.env.TZ;
+      else process.env.TZ = zone;
+    }
   });
 });
 

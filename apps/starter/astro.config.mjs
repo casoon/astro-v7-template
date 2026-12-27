@@ -30,7 +30,8 @@ const env = validateEnv(envSchema, configEnv(new URL('.env', import.meta.url)));
 export default defineConfig({
   ...baseAstroConfig,
   site: env.PUBLIC_SITE_URL,
-  adapter: cloudflare(),
+  // Without this the adapter ignores image.service and binds Cloudflare Images (IMAGES).
+  adapter: cloudflare({ imageService: 'passthrough' }),
 
   server: devServer(5014),
 

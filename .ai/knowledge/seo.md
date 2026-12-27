@@ -48,7 +48,7 @@ import { LocalBusinessSchema } from '@casoon/astro-structured-data/components';
 
 ### BreadcrumbList (alle Unterseiten)
 
-Aus der URL abgeleitet: `AutoBreadcrumbSchema` (so in `apps/blog/src/components/PostPage.astro`). Explizit:
+Explizit, passend zur sichtbaren Navigation (so in `apps/blog/src/components/PostPage.astro`). `AutoBreadcrumbSchema` leitet die Liste aus der URL ab und nimmt dabei auch Segmente ohne eigene Seite auf (`/de/blog/`):
 
 ```astro
 ---

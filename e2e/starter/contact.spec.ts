@@ -51,4 +51,28 @@ test.describe('Starter – Contact Form', () => {
     await expect(page.locator('#website')).toHaveAttribute('tabindex', '-1');
     await expect(page.getByRole('textbox', { name: 'Website' })).toHaveCount(0);
   });
+
+  test('input is kept when validation fails', async ({ page }) => {
+    await page.goto('/contact/');
+    await page.getByLabel('Name').fill('Ada "<b>"');
+    await page.getByLabel('Email').fill('ada@example');
+    await page.getByLabel('Subject').fill('Hello');
+    await page.getByLabel('Message').fill('First line\nSecond line');
+    await page.getByRole('button', { name: 'Send' }).click();
+    await expect(page.getByRole('alert')).toBeVisible();
+    await expect(page.getByLabel('Name')).toHaveValue('Ada "<b>"');
+    await expect(page.getByLabel('Email')).toHaveValue('ada@example');
+    await expect(page.getByLabel('Subject')).toHaveValue('Hello');
+    await expect(page.getByLabel('Message')).toHaveValue('First line\nSecond line');
+  });
+
+  test('whitespace-only fields are rejected', async ({ page }) => {
+    await page.goto('/contact/');
+    await page.getByLabel('Name').fill(' ');
+    await page.getByLabel('Email').fill('ada@example.com');
+    await page.getByLabel('Subject').fill(' ');
+    await page.getByLabel('Message').fill(' ');
+    await page.getByRole('button', { name: 'Send' }).click();
+    await expect(page.getByRole('alert')).toHaveCount(3);
+  });
 });

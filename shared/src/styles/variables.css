@@ -34,9 +34,9 @@
   --color-primary-900: oklch(20% 0.04 220);
 
   /* Semantic Colors */
-  --color-success: oklch(68% 0.16 145);
+  --color-success: oklch(42% 0.12 145);
   --color-warning: oklch(75% 0.14 85);
-  --color-error: oklch(62% 0.22 25);
+  --color-error: oklch(46% 0.18 25);
   --color-info: oklch(68% 0.16 250);
 
   /* ========================================
@@ -132,6 +132,8 @@
    ======================================== */
 
 .dark {
+  color-scheme: dark;
+
   --color-bg: var(--color-neutral-950);
   --color-bg-secondary: var(--color-neutral-900);
   --color-surface: oklch(18% 0 0);
@@ -145,6 +147,9 @@
 
   --color-accent: var(--color-primary-400);
   --color-accent-hover: var(--color-primary-300);
+
+  --color-success: oklch(68% 0.16 145);
+  --color-error: oklch(68% 0.19 25);
 
   --shadow-sm: 0 1px 2px 0 oklch(0% 0 0 / 0.3);
   --shadow-md: 0 4px 6px -1px oklch(0% 0 0 / 0.4), 0 2px 4px -2px oklch(0% 0 0 / 0.4);

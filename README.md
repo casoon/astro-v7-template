@@ -237,7 +237,7 @@ Both apps configure `@casoon/astro-post-audit` through `postAuditOptions()` in `
 
 Run `pnpm test:e2e:starter:sitemap-rum` for the opt-in sitemap RUM mode. It gets every URL from `/sitemap.xml`, opens it in a browser and requires a valid batched TTFB report. The normal E2E commands exclude this broader browser pass.
 
-Run `pnpm audit:pages` for a terminal report of the browser-visible page checks collected by the Web Vitals dashboard. It builds the starter first and uses the generated sitemap, so it is suitable for CI. `pnpm audit:pages:dev` starts (or reuses) the starter dev server and checks the static-page sitemap fallback for a fast local loop. Restart an already running dev server after upgrading `@casoon/astro-webvitals`, so Vite loads the new browser bundle. Both commands exit with an error when a page has an issue.
+Run `pnpm audit:pages` for a terminal report of the browser-visible page checks collected by the Web Vitals dashboard. It builds the starter first and uses the generated sitemap, so it is suitable for CI. `pnpm audit:pages:dev` starts (or reuses) the starter dev server on port 5014 and checks the static-page sitemap fallback for a fast local loop. Restart an already running dev server after upgrading `@casoon/astro-webvitals`, so Vite loads the new browser bundle. Both commands exit with an error when a page has an issue.
 
 ## Site Files and Structured Data Demo
 
@@ -254,7 +254,7 @@ Both homepages (`/#metadata-demo`, `/de/#metadata-demo`) show links to generated
 
 `llms.txt` is descriptive and does not override `robots.txt`. The template retains its existing `seoOnly` policy. If a project should allow AI retrieval/citation, choose a different preset deliberately; available presets are documented in [astro-site-files](https://casoon.github.io/astro-site-files/).
 
-`BaseLayout.astro` uses the typed `WebPageSchema`, `WebSiteSchema`, `OrganizationSchema` and `ArticleSchema` components. Stable `@id` values link pages, the site and the publisher. Page languages drive `inLanguage` and `og:locale`, and WebPage alternates generate HTML hreflang links. Blog articles demonstrate keywords, image dimensions, word counts and a reading time matching the visible article header; `AutoBreadcrumbSchema` adds the breadcrumb list.
+`BaseLayout.astro` uses the typed `WebPageSchema`, `WebSiteSchema`, `OrganizationSchema` and `ArticleSchema` components. Stable `@id` values link pages, the site and the publisher. Page languages drive `inLanguage` and `og:locale`, and WebPage alternates generate HTML hreflang links. Blog articles demonstrate keywords, image dimensions, word counts and a reading time matching the visible article header; `BreadcrumbSchema` mirrors the visible breadcrumb.
 
 `MetadataDemo.astro` demonstrates the generic `Schema` component with a FAQPage. It includes the page title, description, image and language because FAQPage takes precedence over WebPage for generated metadata, while the typed `FAQSchema` only accepts Q&A props. The visible FAQ and JSON-LD share one data source. There is no added client JavaScript. Valid JSON-LD does not guarantee a rich result in search.
 
@@ -289,7 +289,7 @@ pnpm deploy
 Before the first deploy of your own project:
 
 1. **Names** — set `name` in `apps/*/wrangler.toml`.
-2. **Site URL** — set `PUBLIC_SITE_URL` (and `PUBLIC_SITE_NAME`) in `.env` or the defaults in `apps/*/src/env.ts`; canonical URLs, sitemap and OG images are built from it.
+2. **Site URL** — set `PUBLIC_SITE_URL` (and `PUBLIC_SITE_NAME`) in each app's `.env` (copy `apps/<app>/.env.example`; a `.env` in the repo root is not read) or the defaults in `apps/*/src/env.ts`; canonical URLs, sitemap and OG images are built from it.
 3. **Custom domain** — uncomment the `[[routes]]` block in `apps/starter/wrangler.toml`; without it the Worker runs on `*.workers.dev`.
 4. **Sessions** — off by default (`session: false` in `shared/src/config/astro.ts`). Remove that line to use `Astro.session`; the Cloudflare adapter then binds a `SESSION` KV namespace, which `wrangler deploy` provisions on first deploy.
 5. **security.txt** — set `PUBLIC_SECURITY_CONTACT` (`mailto:` or `https:`) to publish `/.well-known/security.txt`; `Expires` is rolled forward on every build.
@@ -325,7 +325,7 @@ The template is a starting point, not a package: after cloning, the code belongs
 
 ## Prepared for coding agents
 
-`CLAUDE.md` holds the project rules, `.claude/mcp.json` an MCP configuration and `.ai/` prompts and knowledge files. Astro 7 adds `astro dev --background` for agents and CI.
+`CLAUDE.md` holds the project rules, `.mcp.json` an MCP configuration and `.ai/` prompts and knowledge files. Astro 7 adds `astro dev --background` for agents and CI.
 
 ## Author
 

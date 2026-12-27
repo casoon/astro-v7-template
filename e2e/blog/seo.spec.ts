@@ -122,4 +122,38 @@ test.describe('Blog – SEO & OG', () => {
       await expect(canonical).toHaveAttribute('href', /.+/);
     }
   });
+
+  test('breadcrumb data matches the visible trail and links existing pages', async ({
+    page,
+    request,
+  }) => {
+    for (const path of ['/blog/welcome/', '/de/blog/welcome/']) {
+      await page.goto(path);
+      const schemas = await page
+        .locator('script[type="application/ld+json"]')
+        .evaluateAll((scripts) => scripts.map((script) => JSON.parse(script.textContent ?? '{}')));
+      const items: { name: string; item: string }[] = schemas.find(
+        (schema) => schema['@type'] === 'BreadcrumbList'
+      ).itemListElement;
+      const visible = await page.locator('article > nav li:not([aria-hidden])').allTextContents();
+      expect(items.map((item) => item.name)).toEqual(visible.map((text) => text.trim()));
+      for (const { item } of items) {
+        expect((await request.get(new URL(item).pathname)).ok(), item).toBeTruthy();
+      }
+    }
+  });
+
+  test('both feeds use the publication date, and names are not sent as email fields', async ({
+    request,
+  }) => {
+    for (const path of ['/rss.xml', '/de/rss.xml']) {
+      const body = await (await request.get(path)).text();
+      const dates = [...body.matchAll(/<pubDate>([^<]+)</g)].map(([, date]) => date);
+      expect(dates, path).toEqual([
+        'Tue, 24 Feb 2026 00:00:00 GMT',
+        'Mon, 23 Feb 2026 00:00:00 GMT',
+      ]);
+      expect(body).not.toMatch(/<(author|managingEditor)>/);
+    }
+  });
 });

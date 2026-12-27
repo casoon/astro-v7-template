@@ -32,6 +32,9 @@ const result = Astro.getActionResult(actions.submitContactForm);
 const success = result && !result.error;
 const inputError = result?.error && isInputError(result.error) ? result.error.fields : undefined;
 const failed = result?.error && !inputError;
+// Keep what the visitor typed when the form comes back with an error.
+const submitted = result?.error ? await Astro.request.formData() : undefined;
+const submittedValue = (name: string) => submitted?.get(name)?.toString();
 ---
 
 <StarterLayout title={tr('contact.title')} description={tr('contact.description')} lang={locale} siteName={env.PUBLIC_SITE_NAME} ogImage={ogImage}>
@@ -58,10 +61,10 @@ const failed = result?.error && !inputError;
     )}
 
     <form class="flex flex-col gap-4" method="POST" action={actions.submitContactForm}>
-      <TextField id="name" name="name" label={tr('contact.name')} required autocomplete="name" error={inputError?.name && tr('contact.error.name')} />
-      <TextField id="email" name="email" type="email" label={tr('contact.email')} required autocomplete="email" error={inputError?.email && tr('contact.error.email')} />
-      <TextField id="subject" name="subject" label={tr('contact.subject')} required error={inputError?.subject && tr('contact.error.subject')} />
-      <Textarea id="message" name="message" label={tr('contact.message')} rows={5} required error={inputError?.message && tr('contact.error.message')} />
+      <TextField id="name" name="name" label={tr('contact.name')} required autocomplete="name" error={inputError?.name && tr('contact.error.name')} value={submittedValue('name')} />
+      <TextField id="email" name="email" type="email" label={tr('contact.email')} required autocomplete="email" error={inputError?.email && tr('contact.error.email')} value={submittedValue('email')} />
+      <TextField id="subject" name="subject" label={tr('contact.subject')} required error={inputError?.subject && tr('contact.error.subject')} value={submittedValue('subject')} />
+      <Textarea id="message" name="message" label={tr('contact.message')} rows={5} required error={inputError?.message && tr('contact.error.message')} value={submittedValue('message')} />
       <div class="sr-only" aria-hidden="true">
         <label for="website">Website</label>
         <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />

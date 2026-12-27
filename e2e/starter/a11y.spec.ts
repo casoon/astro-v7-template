@@ -33,4 +33,34 @@ test.describe('Starter – Accessibility (WCAG 2.2 AA)', () => {
       .analyze();
     expect(results.violations).toEqual([]);
   });
+
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`form messages are readable in ${colorScheme} mode`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.goto('/contact/');
+      for (const [email, role] of [
+        ['ada@example', 'alert'],
+        ['ada@example.com', 'status'],
+      ] as const) {
+        await page.getByLabel('Name').fill('Ada');
+        await page.getByLabel('Email').fill(email);
+        await page.getByLabel('Subject').fill('Hello');
+        await page.getByLabel('Message').fill('Test');
+        await page.getByRole('button', { name: 'Send' }).click();
+        await expect(page.getByRole(role)).toBeVisible();
+        const results = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
+        expect(results.violations, role).toEqual([]);
+      }
+    });
+  }
+
+  test('404 page button is readable in dark mode', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/does-not-exist/');
+    const results = await new AxeBuilder({ page })
+      .include('main a')
+      .withRules(['color-contrast'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
 });

@@ -6,7 +6,7 @@ export default defineConfig({
   reporter: 'line',
   use: {
     ...devices['Desktop Chrome'],
-    baseURL: 'http://localhost:4321',
+    baseURL: 'http://localhost:5014',
     trace: 'on-first-retry',
   },
   projects: [
@@ -16,8 +16,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm --filter @astro-v7/starter dev --host 127.0.0.1 --port 4321',
-    port: 4321,
+    command: 'pnpm --filter @astro-v7/starter dev --host 127.0.0.1',
+    port: 5014,
     reuseExistingServer: !process.env.CI,
   },
 });

@@ -43,6 +43,7 @@ function toggle() {
 <style>
   .theme-toggle {
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
     padding: 0.5rem;
@@ -52,6 +53,12 @@ function toggle() {
     color: var(--color-text);
     cursor: pointer;
     transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  /* The global max-width: 100% would let the icon collapse in a narrow navbar. */
+  .theme-toggle :global(svg) {
+    flex-shrink: 0;
+    max-width: none;
   }
 
   .theme-toggle:hover {

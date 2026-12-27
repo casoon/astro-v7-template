@@ -12,7 +12,7 @@
   }
 
   html {
-    color-scheme: light dark;
+    color-scheme: light; /* .dark switches it in variables.css */
     scroll-behavior: smooth;
   }
 
