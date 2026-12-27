@@ -25,7 +25,7 @@
 - **Blog:** Breadcrumb data matches the visible breadcrumb and no longer links the missing `/de/blog/`.
 - **Blog:** The German home page links the German RSS feed. The English feed uses the publication date like the German one, escapes special characters and names authors in `dc:creator` instead of the email-only fields.
 - **Caching:** Hashed assets were delivered with `no-cache` and `immutable` at once, because Cloudflare joins the headers of all matching `_headers` rules; every response now has one cache policy.
-- **Coding agents:** The MCP configuration is in `.mcp.json`, where Claude Code reads it, instead of `.claude/mcp.json`.
+- **Coding agents:** The MCP configuration is in `.mcp.json`, where Claude Code reads it, instead of `.claude/mcp.json`. The Cloudflare entry is the documentation server, which needs no account; the previous one could not start without an account ID.
 - **Dark mode:** Scrollbars and native form controls follow the theme toggle instead of the system setting.
 - **Environment:** Each app has its own `.env.example`; the one in the repo root suggested a `.env` that was never read.
 - **Images:** The Cloudflare adapter no longer binds Cloudflare Images or exposes a transforming `/_image/` endpoint; originals are served, as the `noop` image service intended.
